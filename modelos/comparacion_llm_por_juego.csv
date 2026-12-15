@@ -1,0 +1,39 @@
+juego_id,titulo,pct_llm,pct_etiquetas,diferencia
+j_022,Stellaris,0.0,66.666667,-66.7
+j_032,Stardew Valley,37.5,72.333333,-34.8
+j_030,Undertale,37.5,68.666667,-31.2
+j_024,The Witcher 3: Wild Hunt,37.5,66.666667,-29.2
+j_027,Tom Clancy's Rainbow Six Siege,37.5,66.666667,-29.2
+j_026,ARK: Survival Evolved,37.5,66.666667,-29.2
+j_005,The Elder Scrolls V: Skyrim,50.0,66.666667,-16.7
+j_013,Euro Truck Simulator 2,50.0,66.666667,-16.7
+j_031,Hearts of Iron IV,50.0,66.666667,-16.7
+j_028,Fallout 4,50.0,66.666667,-16.7
+j_012,Age of Empires II (2013),50.0,66.666667,-16.7
+j_009,Total War: ROME II - Emperor Edition,50.0,66.666667,-16.7
+j_039,Doki Doki Literature Club,50.0,66.666667,-16.7
+j_004,Super Meat Boy,75.0,87.333333,-12.3
+j_038,GRIS,75.0,84.666667,-9.7
+j_034,Human: Fall Flat,62.5,70.0,-7.5
+j_002,Garry's Mod,62.5,66.666667,-4.2
+j_017,Cities: Skylines,62.5,66.666667,-4.2
+j_006,Terraria,62.5,66.666667,-4.2
+j_016,Rust,62.5,66.666667,-4.2
+j_035,The Elder Scrolls V: Skyrim Special Edition,62.5,66.666667,-4.2
+j_036,PLAYERUNKNOWN'S BATTLEGROUNDS,62.5,66.666667,-4.2
+j_007,To the Moon,75.0,77.0,-2.0
+j_015,"Papers, Please",87.5,87.666667,-0.2
+j_003,Sid Meier's Civilization V,75.0,71.0,4.0
+j_018,Darkest Dungeon®,75.0,69.0,6.0
+j_001,Portal 2,87.5,81.0,6.5
+j_033,Divinity: Original Sin 2,87.5,80.666667,6.8
+j_025,Frostpunk,87.5,79.333333,8.2
+j_023,Sid Meier's Civilization VI,75.0,66.666667,8.3
+j_029,Dead by Daylight,75.0,66.666667,8.3
+j_014,Europa Universalis IV,75.0,66.666667,8.3
+j_037,Jurassic World Evolution,75.0,66.666667,8.3
+j_008,The Walking Dead,87.5,78.333333,9.2
+j_019,Subnautica,83.3,71.0,12.3
+j_011,Don't Starve,100.0,82.666667,17.3
+j_010,PAYDAY 2,87.5,66.666667,20.8
+j_040,Among Us,87.5,66.666667,20.8

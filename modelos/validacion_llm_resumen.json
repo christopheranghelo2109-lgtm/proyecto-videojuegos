@@ -1,0 +1,35 @@
+{
+  "fuente": "modelos/resumen_llm_notebook.json (salidas ejecutadas de 03_analista_llm.ipynb en Colab, extraídas el 2026-12-15); los CSV por reseña de A no están en la copia local",
+  "fecha": "2026-12-15",
+  "n_analizadas": 295,
+  "n_muestra": 320,
+  "aciertos": 263,
+  "accuracy": 0.8915,
+  "accuracy_sin_neutra": 0.9741,
+  "textos_con_neutra": 25,
+  "crosstab": {
+    "negativa": {
+      "negativa": 74,
+      "neutra": 12,
+      "positiva": 5
+    },
+    "positiva": {
+      "negativa": 2,
+      "neutra": 13,
+      "positiva": 189
+    }
+  },
+  "correlacion_reportada": 0.54,
+  "correlacion_recalculada": 0.5369,
+  "diferencia_media_reportada": 14.2,
+  "diferencia_media_recalculada": 14.1789,
+  "faltan_prediccion": 25,
+  "por_juego_sin_analizar": {
+    "j_019": 2,
+    "j_020": 8,
+    "j_021": 8,
+    "j_022": 7
+  },
+  "desacuerdos_totales": 32,
+  "desacuerdos_ejemplos_visibles": 8
+}

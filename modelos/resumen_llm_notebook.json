@@ -1,0 +1,1053 @@
+{
+ "fuente": "Salidas ejecutadas de 03_analista_llm.ipynb (copia descargada de Colab el 15-dic-2026, archivo C:\\Users\\ANDY\\Downloads\\03_analista_llm.ipynb). Extraído con parser automático; no se dispone localmente de cache_llm.json, reseñas_analizadas.csv, predicciones_llm.csv ni desacuerdos_llm.csv.",
+ "validacion": {
+  "n_analizadas": 295,
+  "n_muestra": 320,
+  "coincidencia_pct": 89.2,
+  "textos_con_neutra": 25,
+  "crosstab": {
+   "negativa": {
+    "negativa": 74,
+    "neutra": 12,
+    "positiva": 5
+   },
+   "positiva": {
+    "negativa": 2,
+    "neutra": 13,
+    "positiva": 189
+   }
+  },
+  "correlacion_por_juego": 0.54,
+  "diferencia_media_puntos": 14.2,
+  "faltan_prediccion": 25,
+  "por_juego_sin_analizar": {
+   "j_019": 2,
+   "j_020": 8,
+   "j_021": 8,
+   "j_022": 7
+  },
+  "desacuerdos_totales": 32,
+  "desacuerdos_ejemplos_visibles": 8,
+  "aciertos": 263,
+  "accuracy": 0.8915,
+  "accuracy_sin_neutra": 0.9741,
+  "n_sin_neutra": 270
+ },
+ "perfil_juegos_llm": [
+  {
+   "juego_id": "j_001",
+   "titulo": "Portal 2",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "jugabilidad",
+    "historia",
+    "graficos"
+   ],
+   "quejas": [
+    "historia"
+   ],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: jugabilidad, historia, graficos. Quejas: historia."
+  },
+  {
+   "juego_id": "j_002",
+   "titulo": "Garry's Mod",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "jugabilidad",
+    "multijugador",
+    "contenido"
+   ],
+   "quejas": [
+    "multijugador",
+    "rendimiento"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: jugabilidad, multijugador, contenido. Quejas: multijugador, rendimiento."
+  },
+  {
+   "juego_id": "j_003",
+   "titulo": "Sid Meier's Civilization V",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "historia"
+   ],
+   "quejas": [
+    "rendimiento",
+    "jugabilidad",
+    "contenido"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, historia. Quejas: rendimiento, jugabilidad, contenido."
+  },
+  {
+   "juego_id": "j_004",
+   "titulo": "Super Meat Boy",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "rendimiento"
+   ],
+   "quejas": [
+    "precio",
+    "jugabilidad"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, rendimiento. Quejas: precio, jugabilidad."
+  },
+  {
+   "juego_id": "j_005",
+   "titulo": "The Elder Scrolls V: Skyrim",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "contenido",
+    "historia",
+    "rendimiento"
+   ],
+   "quejas": [
+    "precio",
+    "rendimiento",
+    "historia"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: contenido, historia, rendimiento. Quejas: precio, rendimiento, historia."
+  },
+  {
+   "juego_id": "j_006",
+   "titulo": "Terraria",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "contenido",
+    "rendimiento",
+    "jugabilidad"
+   ],
+   "quejas": [
+    "rendimiento",
+    "multijugador",
+    "precio"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: contenido, rendimiento, jugabilidad. Quejas: rendimiento, multijugador, precio."
+  },
+  {
+   "juego_id": "j_007",
+   "titulo": "To the Moon",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "historia",
+    "graficos",
+    "precio"
+   ],
+   "quejas": [
+    "historia",
+    "jugabilidad"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: historia, graficos, precio. Quejas: historia, jugabilidad."
+  },
+  {
+   "juego_id": "j_008",
+   "titulo": "The Walking Dead",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "historia",
+    "graficos",
+    "rendimiento"
+   ],
+   "quejas": [
+    "historia"
+   ],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: historia, graficos, rendimiento. Quejas: historia."
+  },
+  {
+   "juego_id": "j_009",
+   "titulo": "Total War: ROME II - Emperor Edition",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "graficos"
+   ],
+   "quejas": [
+    "rendimiento",
+    "jugabilidad",
+    "graficos"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, graficos. Quejas: rendimiento, jugabilidad, graficos."
+  },
+  {
+   "juego_id": "j_010",
+   "titulo": "PAYDAY 2",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "contenido",
+    "multijugador",
+    "jugabilidad"
+   ],
+   "quejas": [
+    "contenido",
+    "precio"
+   ],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: contenido, multijugador, jugabilidad. Quejas: contenido, precio."
+  },
+  {
+   "juego_id": "j_011",
+   "titulo": "Don't Starve",
+   "n_reseñas": 8,
+   "pct_positivas": 100.0,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "precio"
+   ],
+   "quejas": [],
+   "resumen": "100.0% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, precio."
+  },
+  {
+   "juego_id": "j_012",
+   "titulo": "Age of Empires II (2013)",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "historia",
+    "contenido",
+    "graficos"
+   ],
+   "quejas": [
+    "rendimiento",
+    "multijugador",
+    "jugabilidad"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: historia, contenido, graficos. Quejas: rendimiento, multijugador, jugabilidad."
+  },
+  {
+   "juego_id": "j_013",
+   "titulo": "Euro Truck Simulator 2",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "jugabilidad",
+    "rendimiento",
+    "graficos"
+   ],
+   "quejas": [
+    "rendimiento",
+    "jugabilidad",
+    "multijugador"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: jugabilidad, rendimiento, graficos. Quejas: rendimiento, jugabilidad, multijugador."
+  },
+  {
+   "juego_id": "j_014",
+   "titulo": "Europa Universalis IV",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "historia",
+    "contenido"
+   ],
+   "quejas": [
+    "precio",
+    "jugabilidad"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, historia, contenido. Quejas: precio, jugabilidad."
+  },
+  {
+   "juego_id": "j_015",
+   "titulo": "Papers, Please",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "jugabilidad",
+    "historia",
+    "contenido"
+   ],
+   "quejas": [
+    "contenido"
+   ],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: jugabilidad, historia, contenido. Quejas: contenido."
+  },
+  {
+   "juego_id": "j_016",
+   "titulo": "Rust",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "jugabilidad",
+    "graficos",
+    "multijugador"
+   ],
+   "quejas": [
+    "rendimiento",
+    "precio",
+    "contenido"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: jugabilidad, graficos, multijugador. Quejas: rendimiento, precio, contenido."
+  },
+  {
+   "juego_id": "j_017",
+   "titulo": "Cities: Skylines",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "contenido",
+    "jugabilidad",
+    "graficos"
+   ],
+   "quejas": [
+    "jugabilidad",
+    "rendimiento",
+    "precio"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: contenido, jugabilidad, graficos. Quejas: jugabilidad, rendimiento, precio."
+  },
+  {
+   "juego_id": "j_018",
+   "titulo": "Darkest Dungeon®",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "historia"
+   ],
+   "quejas": [
+    "precio"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, historia. Quejas: precio."
+  },
+  {
+   "juego_id": "j_019",
+   "titulo": "Subnautica",
+   "n_reseñas": 6,
+   "pct_positivas": 83.3,
+   "elogios": [
+    "jugabilidad",
+    "graficos",
+    "historia"
+   ],
+   "quejas": [
+    "rendimiento",
+    "contenido",
+    "graficos"
+   ],
+   "resumen": "83.3% de 6 reseñas son positivas. Destacan: jugabilidad, graficos, historia. Quejas: rendimiento, contenido, graficos."
+  },
+  {
+   "juego_id": "j_020",
+   "titulo": "XCOM 2",
+   "n_reseñas": 0,
+   "pct_positivas": null,
+   "elogios": [],
+   "quejas": [],
+   "resumen": "Sin reseñas todavía."
+  },
+  {
+   "juego_id": "j_021",
+   "titulo": "American Truck Simulator",
+   "n_reseñas": 0,
+   "pct_positivas": null,
+   "elogios": [],
+   "quejas": [],
+   "resumen": "Sin reseñas todavía."
+  },
+  {
+   "juego_id": "j_022",
+   "titulo": "Stellaris",
+   "n_reseñas": 1,
+   "pct_positivas": 0.0,
+   "elogios": [],
+   "quejas": [
+    "jugabilidad",
+    "contenido"
+   ],
+   "resumen": "0.0% de 1 reseñas son positivas. Quejas: jugabilidad, contenido."
+  },
+  {
+   "juego_id": "j_023",
+   "titulo": "Sid Meier's Civilization VI",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "contenido",
+    "jugabilidad",
+    "graficos"
+   ],
+   "quejas": [
+    "contenido",
+    "jugabilidad",
+    "precio"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: contenido, jugabilidad, graficos. Quejas: contenido, jugabilidad, precio."
+  },
+  {
+   "juego_id": "j_024",
+   "titulo": "The Witcher 3: Wild Hunt",
+   "n_reseñas": 8,
+   "pct_positivas": 37.5,
+   "elogios": [
+    "historia",
+    "contenido"
+   ],
+   "quejas": [
+    "rendimiento",
+    "jugabilidad",
+    "contenido"
+   ],
+   "resumen": "37.5% de 8 reseñas son positivas. Destacan: historia, contenido. Quejas: rendimiento, jugabilidad, contenido."
+  },
+  {
+   "juego_id": "j_025",
+   "titulo": "Frostpunk",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "historia"
+   ],
+   "quejas": [],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, historia."
+  },
+  {
+   "juego_id": "j_026",
+   "titulo": "ARK: Survival Evolved",
+   "n_reseñas": 8,
+   "pct_positivas": 37.5,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "graficos"
+   ],
+   "quejas": [
+    "rendimiento",
+    "multijugador",
+    "precio"
+   ],
+   "resumen": "37.5% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, graficos. Quejas: rendimiento, multijugador, precio."
+  },
+  {
+   "juego_id": "j_027",
+   "titulo": "Tom Clancy's Rainbow Six Siege",
+   "n_reseñas": 8,
+   "pct_positivas": 37.5,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "graficos"
+   ],
+   "quejas": [
+    "rendimiento",
+    "multijugador"
+   ],
+   "resumen": "37.5% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, graficos. Quejas: rendimiento, multijugador."
+  },
+  {
+   "juego_id": "j_028",
+   "titulo": "Fallout 4",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "historia"
+   ],
+   "quejas": [
+    "jugabilidad",
+    "precio"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, historia. Quejas: jugabilidad, precio."
+  },
+  {
+   "juego_id": "j_029",
+   "titulo": "Dead by Daylight",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "multijugador",
+    "precio"
+   ],
+   "quejas": [
+    "rendimiento",
+    "multijugador",
+    "jugabilidad"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, multijugador, precio. Quejas: rendimiento, multijugador, jugabilidad."
+  },
+  {
+   "juego_id": "j_030",
+   "titulo": "Undertale",
+   "n_reseñas": 8,
+   "pct_positivas": 37.5,
+   "elogios": [
+    "historia",
+    "jugabilidad"
+   ],
+   "quejas": [
+    "jugabilidad",
+    "contenido",
+    "historia"
+   ],
+   "resumen": "37.5% de 8 reseñas son positivas. Destacan: historia, jugabilidad. Quejas: jugabilidad, contenido, historia."
+  },
+  {
+   "juego_id": "j_031",
+   "titulo": "Hearts of Iron IV",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "historia",
+    "contenido",
+    "jugabilidad"
+   ],
+   "quejas": [
+    "precio",
+    "rendimiento",
+    "graficos"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: historia, contenido, jugabilidad. Quejas: precio, rendimiento, graficos."
+  },
+  {
+   "juego_id": "j_032",
+   "titulo": "Stardew Valley",
+   "n_reseñas": 8,
+   "pct_positivas": 37.5,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "multijugador"
+   ],
+   "quejas": [
+    "jugabilidad",
+    "precio",
+    "contenido"
+   ],
+   "resumen": "37.5% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, multijugador. Quejas: jugabilidad, precio, contenido."
+  },
+  {
+   "juego_id": "j_033",
+   "titulo": "Divinity: Original Sin 2",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "contenido",
+    "jugabilidad",
+    "historia"
+   ],
+   "quejas": [],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: contenido, jugabilidad, historia."
+  },
+  {
+   "juego_id": "j_034",
+   "titulo": "Human: Fall Flat",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "multijugador",
+    "jugabilidad",
+    "contenido"
+   ],
+   "quejas": [
+    "rendimiento"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: multijugador, jugabilidad, contenido. Quejas: rendimiento."
+  },
+  {
+   "juego_id": "j_035",
+   "titulo": "The Elder Scrolls V: Skyrim Special Edition",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "graficos"
+   ],
+   "quejas": [
+    "rendimiento",
+    "graficos",
+    "jugabilidad"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, graficos. Quejas: rendimiento, graficos, jugabilidad."
+  },
+  {
+   "juego_id": "j_036",
+   "titulo": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+   "n_reseñas": 8,
+   "pct_positivas": 62.5,
+   "elogios": [
+    "jugabilidad",
+    "contenido",
+    "rendimiento"
+   ],
+   "quejas": [
+    "rendimiento",
+    "multijugador"
+   ],
+   "resumen": "62.5% de 8 reseñas son positivas. Destacan: jugabilidad, contenido, rendimiento. Quejas: rendimiento, multijugador."
+  },
+  {
+   "juego_id": "j_037",
+   "titulo": "Jurassic World Evolution",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "graficos",
+    "precio"
+   ],
+   "quejas": [
+    "precio",
+    "contenido",
+    "jugabilidad"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, graficos, precio. Quejas: precio, contenido, jugabilidad."
+  },
+  {
+   "juego_id": "j_038",
+   "titulo": "GRIS",
+   "n_reseñas": 8,
+   "pct_positivas": 75.0,
+   "elogios": [
+    "jugabilidad",
+    "graficos",
+    "historia"
+   ],
+   "quejas": [
+    "jugabilidad",
+    "historia",
+    "contenido"
+   ],
+   "resumen": "75.0% de 8 reseñas son positivas. Destacan: jugabilidad, graficos, historia. Quejas: jugabilidad, historia, contenido."
+  },
+  {
+   "juego_id": "j_039",
+   "titulo": "Doki Doki Literature Club",
+   "n_reseñas": 8,
+   "pct_positivas": 50.0,
+   "elogios": [
+    "graficos",
+    "historia"
+   ],
+   "quejas": [
+    "historia",
+    "jugabilidad"
+   ],
+   "resumen": "50.0% de 8 reseñas son positivas. Destacan: graficos, historia. Quejas: historia, jugabilidad."
+  },
+  {
+   "juego_id": "j_040",
+   "titulo": "Among Us",
+   "n_reseñas": 8,
+   "pct_positivas": 87.5,
+   "elogios": [
+    "multijugador",
+    "rendimiento",
+    "precio"
+   ],
+   "quejas": [
+    "rendimiento"
+   ],
+   "resumen": "87.5% de 8 reseñas son positivas. Destacan: multijugador, rendimiento, precio. Quejas: rendimiento."
+  }
+ ],
+ "comparacion_por_juego": [
+  {
+   "juego_id": "j_022",
+   "titulo": "Stellaris",
+   "pct_llm": 0.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -66.7
+  },
+  {
+   "juego_id": "j_032",
+   "titulo": "Stardew Valley",
+   "pct_llm": 37.5,
+   "pct_etiquetas": 72.333333,
+   "diferencia": -34.8
+  },
+  {
+   "juego_id": "j_030",
+   "titulo": "Undertale",
+   "pct_llm": 37.5,
+   "pct_etiquetas": 68.666667,
+   "diferencia": -31.2
+  },
+  {
+   "juego_id": "j_024",
+   "titulo": "The Witcher 3: Wild Hunt",
+   "pct_llm": 37.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -29.2
+  },
+  {
+   "juego_id": "j_027",
+   "titulo": "Tom Clancy's Rainbow Six Siege",
+   "pct_llm": 37.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -29.2
+  },
+  {
+   "juego_id": "j_026",
+   "titulo": "ARK: Survival Evolved",
+   "pct_llm": 37.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -29.2
+  },
+  {
+   "juego_id": "j_005",
+   "titulo": "The Elder Scrolls V: Skyrim",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_013",
+   "titulo": "Euro Truck Simulator 2",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_031",
+   "titulo": "Hearts of Iron IV",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_028",
+   "titulo": "Fallout 4",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_012",
+   "titulo": "Age of Empires II (2013)",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_009",
+   "titulo": "Total War: ROME II - Emperor Edition",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_039",
+   "titulo": "Doki Doki Literature Club",
+   "pct_llm": 50.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -16.7
+  },
+  {
+   "juego_id": "j_004",
+   "titulo": "Super Meat Boy",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 87.333333,
+   "diferencia": -12.3
+  },
+  {
+   "juego_id": "j_038",
+   "titulo": "GRIS",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 84.666667,
+   "diferencia": -9.7
+  },
+  {
+   "juego_id": "j_034",
+   "titulo": "Human: Fall Flat",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 70.0,
+   "diferencia": -7.5
+  },
+  {
+   "juego_id": "j_002",
+   "titulo": "Garry's Mod",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -4.2
+  },
+  {
+   "juego_id": "j_017",
+   "titulo": "Cities: Skylines",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -4.2
+  },
+  {
+   "juego_id": "j_006",
+   "titulo": "Terraria",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -4.2
+  },
+  {
+   "juego_id": "j_016",
+   "titulo": "Rust",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -4.2
+  },
+  {
+   "juego_id": "j_035",
+   "titulo": "The Elder Scrolls V: Skyrim Special Edition",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -4.2
+  },
+  {
+   "juego_id": "j_036",
+   "titulo": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+   "pct_llm": 62.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": -4.2
+  },
+  {
+   "juego_id": "j_007",
+   "titulo": "To the Moon",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 77.0,
+   "diferencia": -2.0
+  },
+  {
+   "juego_id": "j_015",
+   "titulo": "Papers, Please",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 87.666667,
+   "diferencia": -0.2
+  },
+  {
+   "juego_id": "j_003",
+   "titulo": "Sid Meier's Civilization V",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 71.0,
+   "diferencia": 4.0
+  },
+  {
+   "juego_id": "j_018",
+   "titulo": "Darkest Dungeon®",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 69.0,
+   "diferencia": 6.0
+  },
+  {
+   "juego_id": "j_001",
+   "titulo": "Portal 2",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 81.0,
+   "diferencia": 6.5
+  },
+  {
+   "juego_id": "j_033",
+   "titulo": "Divinity: Original Sin 2",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 80.666667,
+   "diferencia": 6.8
+  },
+  {
+   "juego_id": "j_025",
+   "titulo": "Frostpunk",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 79.333333,
+   "diferencia": 8.2
+  },
+  {
+   "juego_id": "j_023",
+   "titulo": "Sid Meier's Civilization VI",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": 8.3
+  },
+  {
+   "juego_id": "j_029",
+   "titulo": "Dead by Daylight",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": 8.3
+  },
+  {
+   "juego_id": "j_014",
+   "titulo": "Europa Universalis IV",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": 8.3
+  },
+  {
+   "juego_id": "j_037",
+   "titulo": "Jurassic World Evolution",
+   "pct_llm": 75.0,
+   "pct_etiquetas": 66.666667,
+   "diferencia": 8.3
+  },
+  {
+   "juego_id": "j_008",
+   "titulo": "The Walking Dead",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 78.333333,
+   "diferencia": 9.2
+  },
+  {
+   "juego_id": "j_019",
+   "titulo": "Subnautica",
+   "pct_llm": 83.3,
+   "pct_etiquetas": 71.0,
+   "diferencia": 12.3
+  },
+  {
+   "juego_id": "j_011",
+   "titulo": "Don't Starve",
+   "pct_llm": 100.0,
+   "pct_etiquetas": 82.666667,
+   "diferencia": 17.3
+  },
+  {
+   "juego_id": "j_010",
+   "titulo": "PAYDAY 2",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": 20.8
+  },
+  {
+   "juego_id": "j_040",
+   "titulo": "Among Us",
+   "pct_llm": 87.5,
+   "pct_etiquetas": 66.666667,
+   "diferencia": 20.8
+  }
+ ],
+ "desacuerdos_ejemplos": [
+  {
+   "etiqueta": "negativa",
+   "sentimiento_llm": "positiva",
+   "texto_visible": "El doblaje latino de gla2 es mejor wey",
+   "reseña_id": "r_0234",
+   "texto_completo": "El doblaje latino de gla2 es mejor wey",
+   "juego_id": "j_001",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "positiva",
+   "sentimiento_llm": "neutra",
+   "texto_visible": "VOY A RESEÑAR ESTO POR LA OFERTA DE GRAND PRIX...",
+   "reseña_id": "r_0504",
+   "texto_completo": "VOY A RESEÑAR ESTO POR LA OFERTA DE GRAND PRIX XD NEPE D MON O",
+   "juego_id": "j_002",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "negativa",
+   "sentimiento_llm": "neutra",
+   "texto_visible": "bueno te lo recomiendo por lodivertido qes ped...",
+   "reseña_id": "r_0534",
+   "texto_completo": "bueno te lo recomiendo por lodivertido qes pedo no es muy facil jugar online porqe tarda mo",
+   "juego_id": "j_002",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "negativa",
+   "sentimiento_llm": "neutra",
+   "texto_visible": "Elevadisimos tiempos de carga al entrar a un s...",
+   "reseña_id": "r_0410",
+   "texto_completo": "Elevadisimos tiempos de carga al entrar a un servidor público. He estado literalmente una hora, esperando para entrar, porque los estúpidos llenan los servers de mods y cosas que son inutiles. El juego divierte, pero aprendan hacer servidores decentes :|",
+   "juego_id": "j_002",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "negativa",
+   "sentimiento_llm": "positiva",
+   "texto_visible": "Si quieres preservar tu vida social, no compre...",
+   "reseña_id": "r_0797",
+   "texto_completo": "Si quieres preservar tu vida social, no compres este juego",
+   "juego_id": "j_003",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "positiva",
+   "sentimiento_llm": "neutra",
+   "texto_visible": "Por Ahora solo he jugado mas o menos 3 horas ,...",
+   "reseña_id": "r_1134",
+   "texto_completo": "Por Ahora solo he jugado mas o menos 3 horas ,y el problema es que fueron de seguidas!!!(Un vicio que me pega) . Muy Buen Juego , es de aquellos juegos que te ponen siempre a prueba, Los tiempo de Carga son extremadamente Cortos , El juego Lo corre cualquier PC ! Y tiene Dos modos: El modo macho peludo Hardcore que es jugando con el teclado y el modo sufre como ****** con mando , es muy recomendado que lo jueguen con mando . Recomiendo Demasiado Que lo Compren Cuando Este en Oferta , porque se me hace muy caro su precio y lo pensaria dos veces. Nada espero no dañen sus teclados o mandos tratando de pasar el primer mundo. Bye!",
+   "juego_id": "j_004",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "negativa",
+   "sentimiento_llm": "positiva",
+   "texto_visible": "MODS DE PAGO. BIEEEEEEEEEEEEEEEEEEEEN :D",
+   "reseña_id": "r_1397",
+   "texto_completo": "MODS DE PAGO. BIEEEEEEEEEEEEEEEEEEEEN :D",
+   "juego_id": "j_005",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  },
+  {
+   "etiqueta": "negativa",
+   "sentimiento_llm": "neutra",
+   "texto_visible": "Yes, I cried on it. Yes, I love the story. And...",
+   "reseña_id": "r_1910",
+   "texto_completo": "Yes, I cried on it. Yes, I love the story. And the music. But I think it is a bad game :( The interaction is so small, that it is ok as a way to tell a story, but not as a game. If you are ok with that, go for it, because the story is wornderful.",
+   "juego_id": "j_007",
+   "coincide_etiqueta_original": true,
+   "candidatos": 1
+  }
+ ],
+ "costos_llm": [
+  {
+   "resenas_mes": "1.500",
+   "modo": "De a una (1 reseña por llamada)",
+   "tokens_entrada": 1702500,
+   "tokens_salida": 352500,
+   "llamadas_mes": 1500,
+   "entra_gratis": "❌ no",
+   "costo_usd": 1.39,
+   "costo_bs": 9.69
+  },
+  {
+   "resenas_mes": "1.500",
+   "modo": "Por lotes (25 reseñas por llamada)",
+   "tokens_entrada": 136707,
+   "tokens_salida": 128608,
+   "llamadas_mes": 60,
+   "entra_gratis": "✅ sí",
+   "costo_usd": 0.36,
+   "costo_bs": 2.52
+  },
+  {
+   "resenas_mes": "12.000",
+   "modo": "De a una (1 reseña por llamada)",
+   "tokens_entrada": 13620000,
+   "tokens_salida": 2820000,
+   "llamadas_mes": 12000,
+   "entra_gratis": "❌ no",
+   "costo_usd": 11.14,
+   "costo_bs": 77.51
+  },
+  {
+   "resenas_mes": "12.000",
+   "modo": "Por lotes (25 reseñas por llamada)",
+   "tokens_entrada": 1093658,
+   "tokens_salida": 1028865,
+   "llamadas_mes": 480,
+   "entra_gratis": "✅ sí",
+   "costo_usd": 2.9,
+   "costo_bs": 20.19
+  }
+ ],
+ "fecha_extraccion": "2026-12-15",
+ "nota_resumen_juegos": "El campo 'resumen' se reconstruyó con la fórmula exacta de perfil_juego() a partir de pct_positivas, n_reseñas, elogios y quejas (en la salida HTML original aparecía truncado)."
+}
