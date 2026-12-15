@@ -4,5 +4,8 @@
   "n_train": 9000,
   "n_test": 3000,
   "logistic_regression_accuracy": 0.8586666666666667,
-  "mlp_accuracy": 0.8836666666666667
+  "mlp_accuracy": 0.8836666666666667,
+  "transformer_accuracy": 0.82,
+  "transformer_n_eval": 100,
+  "transformer_modelo": "nlptown/bert-base-multilingual-uncased-sentiment"
 }

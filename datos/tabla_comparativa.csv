@@ -1,0 +1,6 @@
+modelo,accuracy_test_3000,accuracy_test_muestra_100,accuracy_muestra_estratificada,n_muestra_estratificada,predicciones_neutra_muestra,accuracy_sin_neutra_muestra,accuracy_set_oro_original,accuracy_set_oro_final,accuracy_trampas,fuente,notas
+TF-IDF,0.8587,0.87,0.9125,320.0,0.0,0.9125,0.9333,,,notebook 02_linea_base,Regresión logística sobre TF-IDF; nunca predice neutra.
+MLP,0.8837,0.88,0.95,320.0,0.0,0.95,0.9333,,,notebook 02_linea_base,Perceptrón multicapa sobre el mismo TF-IDF; nunca predice neutra.
+Transformer,,0.82,0.8156,320.0,35.0,0.9158,0.7,,,notebook 02_linea_base; modelos/metricas_transformer.json,nlptown/bert-base-multilingual-uncased-sentiment; sí predice neutra (cuenta como error en accuracy).
+LLM,,,0.8915,295.0,25.0,0.9741,,,,"modelos/resumen_llm_notebook.json (A, Colab); en vivo si existen los CSV por reseña",Gemini (notebook de A). Muestra con 295 de 320 reseñas analizadas; neutra cuenta como error.
+"LLM (sin neutras, referencia)",,,0.9741,270.0,25.0,0.9741,,,,modelos/resumen_llm_notebook.json,Fila extra de referencia: excluye las 25 predicciones neutra del LLM (263/270 = 0.9741). No sustituye la accuracy oficial.
