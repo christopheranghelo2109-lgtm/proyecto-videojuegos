@@ -1,0 +1,5 @@
+reseñas_mes,modo,segundos_por_reseña,horas_ahorradas,costo_hora_bs,ahorro_bruto_bs,costo_llm_bs,diferencia_neta_bs,llamadas_mes,entra_gratis,supuestos
+1500,De a una (1 reseña por llamada),60,25.0,20.0,500.0,9.69,490.31,1500,❌ no,"ejemplo editable: 60 s/reseña, Bs 20/h"
+1500,Por lotes (25 reseñas por llamada),60,25.0,20.0,500.0,2.52,497.48,60,✅ sí,"ejemplo editable: 60 s/reseña, Bs 20/h"
+12000,De a una (1 reseña por llamada),60,200.0,20.0,4000.0,77.51,3922.49,12000,❌ no,"ejemplo editable: 60 s/reseña, Bs 20/h"
+12000,Por lotes (25 reseñas por llamada),60,200.0,20.0,4000.0,20.19,3979.81,480,✅ sí,"ejemplo editable: 60 s/reseña, Bs 20/h"
