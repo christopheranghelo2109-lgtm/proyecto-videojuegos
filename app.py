@@ -1,0 +1,183 @@
+"""Aplicación Gradio para la demostración del proyecto de videojuegos."""
+
+# Importa csv para separar listas de quejas sin depender de formatos no seguros.
+import csv
+# Importa Path para construir rutas que funcionen desde la raíz del repositorio.
+from pathlib import Path
+# Importa tipos para documentar los contratos compartidos.
+from typing import Any
+
+# Importa Gradio para construir la interfaz web de la demostración.
+import gradio as gr
+
+# Define la ruta de la raíz del repositorio a partir de este archivo.
+RAIZ = Path(__file__).resolve().parent
+# Define la ruta esperada para los resultados del análisis LLM.
+RUTA_RESEÑAS_ANALIZADAS = RAIZ / "datos" / "reseñas_analizadas.csv"
+
+
+# Usa una implementación temporal cuando los módulos de A aún no están integrados.
+def analizar(texto: str) -> dict[str, Any]:
+    """Analiza una reseña con Gemini cuando esté disponible; si no, usa un mock seguro."""
+    # Intenta importar la función real sin romper la demo si todavía no existe.
+    try:
+        from src.analista import analizar as analizar_real
+        return analizar_real(texto)
+    # Captura errores de importación o disponibilidad de servicio sin exponer detalles internos.
+    except Exception:
+        # Devuelve una respuesta explícitamente marcada como temporal y válida para el contrato.
+        return {
+            "sentimiento": "neutra",
+            "aspectos": [],
+            "quejas": [],
+            "tipo_jugador": "no disponible",
+            "urgente": False,
+            "resumen": "El análisis LLM no está disponible todavía; se muestra una respuesta temporal.",
+            "fuente": "mock",
+        }
+
+
+# Conserva la firma compartida para la ficha de un juego.
+def perfil_juego(juego_id: str) -> dict[str, Any]:
+    """Obtiene la ficha de un juego desde el módulo de A o devuelve un estado temporal."""
+    try:
+        from src.perfiles import perfil_juego as perfil_juego_real
+        return perfil_juego_real(juego_id)
+    except Exception:
+        return {"juego_id": juego_id, "mensaje": "Ficha no disponible hasta integrar perfiles."}
+
+
+# Conserva la firma compartida para el perfil de un usuario.
+def perfil_usuario(usuario_id: str) -> dict[str, Any]:
+    """Obtiene el perfil de usuario si el módulo integrado ya está disponible."""
+    try:
+        from src.perfiles import perfil_usuario as perfil_usuario_real
+        return perfil_usuario_real(usuario_id)
+    except Exception:
+        return {"usuario_id": usuario_id, "mensaje": "Perfil no disponible hasta integrar datos."}
+
+
+# Conserva la firma compartida para el asesor de recomendaciones.
+def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict[str, Any]]:
+    """Solicita recomendaciones reales o comunica que el servicio aún no está integrado."""
+    try:
+        from src.recomendador import recomendar as recomendar_real
+        return recomendar_real(pedido, usuario_id)
+    except Exception:
+        return []
+
+
+# Conserva la firma compartida para los tres modelos de B.
+def predecir_clasicos(texto: str) -> dict[str, str]:
+    """Devuelve predicciones clásicas reales o valores temporales claramente identificados."""
+    try:
+        from src.clasicos import predecir_clasicos as predecir_real
+        return predecir_real(texto)
+    except Exception:
+        return {"tfidf": "no disponible", "mlp": "no disponible", "transformer": "no disponible"}
+
+
+def ejecutar_asesor(pedido: str, usuario_id: str) -> str:
+    """Convierte las recomendaciones en una tabla Markdown legible para la primera pestaña."""
+    # Valida que la persona haya escrito una necesidad antes de llamar al recomendador.
+    if not pedido or not pedido.strip():
+        return "Escribe qué juego buscas para recibir recomendaciones."
+    # Convierte el campo opcional vacío en None para respetar la firma compartida.
+    identificador = usuario_id.strip() or None
+    # Solicita la lista de recomendaciones sin inventar juegos cuando el servicio falle.
+    recomendaciones = recomendar(pedido.strip(), identificador)
+    # Informa de forma amable cuando A todavía no integró el recomendador o no hay caché.
+    if not recomendaciones:
+        return "El asesor no está disponible todavía. Integraremos el recomendador o una respuesta válida de caché antes de la demo."
+    # Prepara el encabezado de la tabla de resultados.
+    lineas = ["| Juego | ID | Razón | Ficha |", "|---|---|---|---|"]
+    # Recorre como máximo tres recomendaciones, tal como pide el producto.
+    for recomendacion in recomendaciones[:3]:
+        # Lee claves comunes sin fallar si la respuesta aún evoluciona dentro del contrato.
+        juego_id = str(recomendacion.get("juego_id", "sin ID"))
+        titulo = str(recomendacion.get("titulo", juego_id))
+        razon = str(recomendacion.get("razon", "Razón no disponible.")).replace("|", "/")
+        ficha = perfil_juego(juego_id)
+        ficha_texto = str(ficha.get("descripcion", ficha.get("mensaje", "Ficha no disponible."))).replace("|", "/")
+        # Agrega una fila escapando saltos de línea para conservar el formato de Markdown.
+        lineas.append(f"| {titulo} | {juego_id} | {razon} | {ficha_texto} |")
+    # Une todas las filas para que Gradio las renderice como Markdown.
+    return "\n".join(lineas)
+
+
+def ejecutar_laboratorio(texto: str) -> list[list[str]]:
+    """Muestra las cuatro salidas sin ocultar desacuerdos entre modelos."""
+    # Solicita las predicciones de los modelos clásicos.
+    clasicos = predecir_clasicos(texto)
+    # Solicita el análisis LLM bajo la misma entrada.
+    llm = analizar(texto)
+    # Devuelve una tabla de dos columnas, una fila por modelo.
+    return [
+        ["TF-IDF", str(clasicos.get("tfidf", "no disponible"))],
+        ["MLP", str(clasicos.get("mlp", "no disponible"))],
+        ["Transformer", str(clasicos.get("transformer", "no disponible"))],
+        ["LLM", str(llm.get("sentimiento", "no disponible"))],
+    ]
+
+
+def cargar_panel() -> tuple[str, list[list[str]], list[list[str]]]:
+    """Carga indicadores del CSV integrado o muestra un estado informativo sin romper la app."""
+    # Evita que la pestaña falle mientras A todavía no entregó el archivo compartido.
+    if not RUTA_RESEÑAS_ANALIZADAS.exists():
+        aviso = "Aún no existe datos/reseñas_analizadas.csv. El panel se habilitará al integrar el análisis de A."
+        return aviso, [], []
+    # Abre el CSV con UTF-8 y DictReader para usar nombres de columna explícitos.
+    with RUTA_RESEÑAS_ANALIZADAS.open("r", encoding="utf-8", newline="") as archivo:
+        filas = list(csv.DictReader(archivo))
+    # Calcula los tres indicadores solicitados a partir de las filas disponibles.
+    total = len(filas)
+    negativas = sum(fila.get("sentimiento") == "negativa" for fila in filas)
+    urgentes = [fila for fila in filas if fila.get("urgente", "").lower() == "true"]
+    porcentaje = (negativas / total * 100) if total else 0
+    # Cuenta reseñas negativas por juego para identificar los mayores porcentajes cuando hay datos base.
+    por_juego: dict[str, list[int]] = {}
+    for fila in filas:
+        juego_id = fila.get("juego_id", "sin juego")
+        conteo = por_juego.setdefault(juego_id, [0, 0])
+        conteo[0] += 1
+        conteo[1] += int(fila.get("sentimiento") == "negativa")
+    juegos_negativos = [[juego, f"{neg / cantidad * 100:.1f}%"] for juego, (cantidad, neg) in por_juego.items() if cantidad]
+    # Separa las quejas por punto y coma para respetar el contrato de datos.
+    quejas: dict[str, int] = {}
+    for fila in filas:
+        for queja in fila.get("quejas", "").split(";"):
+            texto = queja.strip()
+            if texto:
+                quejas[texto] = quejas.get(texto, 0) + 1
+    # Crea un resumen visible y las dos tablas que necesita la pestaña.
+    resumen = f"### Indicadores\n- Total de reseñas: **{total}**\n- Reseñas negativas: **{porcentaje:.1f}%**\n- Reseñas urgentes: **{len(urgentes)}**\n\n### Quejas frecuentes\n" + "\n".join(f"- {queja}: {cantidad}" for queja, cantidad in sorted(quejas.items(), key=lambda item: item[1], reverse=True)[:10])
+    urgentes_tabla = [[fila.get("reseña_id", ""), fila.get("juego_id", ""), fila.get("resumen", "")] for fila in urgentes]
+    return resumen, juegos_negativos, urgentes_tabla
+
+
+# Construye la interfaz en pestañas para la demostración presencial.
+with gr.Blocks(title="Tienda IA de Videojuegos") as demo:
+    # Muestra un título y el alcance demostrativo de la aplicación.
+    gr.Markdown("# Tienda IA de Videojuegos\nDemostración académica: recomendaciones y análisis de reseñas.")
+    with gr.Tab("Asesor"):
+        pedido = gr.Textbox(label="¿Qué buscas?", placeholder="Ej.: Quiero un RPG cooperativo para PC por menos de 40 dólares.")
+        usuario = gr.Textbox(label="Usuario ID (opcional)", placeholder="u_0001")
+        boton_asesor = gr.Button("Buscar recomendaciones")
+        resultado_asesor = gr.Markdown("Escribe una necesidad y pulsa el botón.")
+        boton_asesor.click(ejecutar_asesor, inputs=[pedido, usuario], outputs=resultado_asesor)
+    with gr.Tab("Laboratorio"):
+        reseña = gr.Textbox(label="Reseña para evaluar", lines=4, placeholder="Ej.: Genial, otro parche que rompe todo.")
+        boton_laboratorio = gr.Button("Comparar modelos")
+        tabla_modelos = gr.Dataframe(headers=["Modelo", "Sentimiento"], datatype=["str", "str"], interactive=False)
+        boton_laboratorio.click(ejecutar_laboratorio, inputs=reseña, outputs=tabla_modelos)
+    with gr.Tab("Panel de gerencia"):
+        boton_panel = gr.Button("Actualizar indicadores")
+        resumen_panel = gr.Markdown("Pulsa actualizar para cargar datos integrados.")
+        tabla_juegos = gr.Dataframe(headers=["Juego", "% negativas"], datatype=["str", "str"], interactive=False)
+        tabla_urgentes = gr.Dataframe(headers=["Reseña", "Juego", "Resumen"], datatype=["str", "str", "str"], interactive=False)
+        boton_panel.click(cargar_panel, outputs=[resumen_panel, tabla_juegos, tabla_urgentes])
+
+
+# Inicia la demo con enlace compartible cuando se ejecuta directamente.
+if __name__ == "__main__":
+    demo.launch(share=True)
