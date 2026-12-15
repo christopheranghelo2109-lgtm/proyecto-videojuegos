@@ -74,7 +74,9 @@ def perfil_usuario(usuario_id: str) -> dict:
     if r.empty:
         return {'generos_favoritos': [], 'valora': [], 'no_soporta': [], 'n_reseñas': 0}
     positivas = r[r['sentimiento'] == 'positiva']
-    return {'generos_favoritos': list(positivas['genero'].value_counts().index[:3]),
+    # Un juego puede tener varios géneros separados por ';': se cuentan por separado.
+    generos = positivas['genero'].dropna().astype(str).str.split(';').explode()
+    return {'generos_favoritos': list(generos.value_counts().index[:3]),
             'valora': _top(r['aspectos']),
             'no_soporta': _top(r['quejas']),
             'n_reseñas': int(len(r))}
