@@ -1,0 +1,8 @@
+{
+  "random_state": 42,
+  "test_size": 0.25,
+  "n_train": 9000,
+  "n_test": 3000,
+  "logistic_regression_accuracy": 0.8586666666666667,
+  "mlp_accuracy": 0.8836666666666667
+}
