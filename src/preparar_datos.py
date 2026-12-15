@@ -519,6 +519,12 @@ def construir_salidas(
     ].copy()
     juegos_out["multijugador"] = juegos_out["multijugador"].map({True: "true", False: "false"})
     juegos_out["precio"] = juegos_out["precio"].map(lambda x: f"{float(x):.2f}")
+    # La ficha de Steam no siempre refleja recomendaciones de edad por contenido.
+    # Doki Doki Literature Club tiene contenido psicológico sensible: edad mínima 18.
+    juegos_out.loc[
+        juegos_out["titulo"].str.contains("Doki Doki Literature Club", case=False, na=False),
+        "edad_minima",
+    ] = 18
 
     usuarios_out = pd.DataFrame(
         {
