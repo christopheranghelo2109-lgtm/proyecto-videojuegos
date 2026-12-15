@@ -1,0 +1,56 @@
+# Entorno local y credenciales
+.env
+.env.*
+*.env
+!.env.example
+kaggle.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+claves/
+keys/
+secrets/
+clave.*
+claves.*
+api_key*
+api-key*
+apikey*
+secrets.*
+credentials.*
+credenciales.*
+service_account*.json
+service-account*.json
+token.json
+.streamlit/secrets.toml
+
+# Datos de origen. Guardar el dataset original en datos/crudo/.
+datos/crudo/
+raw/
+crudos/
+datos_crudos/
+data/raw_data/
+datos/originales/
+datos/brutos/
+datos/raw_*
+datos/*_raw.*
+datos/*_crudos.*
+datos/*_crudas.*
+*.zip
+datos/*.csv.gz
+
+# Python, Jupyter y Gradio
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.gradio/
+flagged/
+
+# Sistema
+.DS_Store
+Thumbs.db
