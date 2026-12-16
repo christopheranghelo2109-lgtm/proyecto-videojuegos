@@ -6,6 +6,9 @@ import csv
 from pathlib import Path
 # Importa tipos para documentar los contratos compartidos.
 from typing import Any
+# Importa os y sys para que los módulos de src/ encuentren la carpeta datos/.
+import os
+import sys
 
 # Importa Gradio para construir la interfaz web de la demostración.
 import gradio as gr
@@ -14,6 +17,18 @@ import gradio as gr
 RAIZ = Path(__file__).resolve().parent
 # Define la ruta esperada para los resultados del análisis LLM.
 RUTA_RESEÑAS_ANALIZADAS = RAIZ / "datos" / "reseñas_analizadas.csv"
+# Indica a src/ dónde están los datos y permite importar el paquete src desde cualquier carpeta.
+os.environ.setdefault("RUTA_DATOS", str(RAIZ / "datos"))
+sys.path.insert(0, str(RAIZ))
+# La clave GEMINI_API_KEY se define fuera del código (Secretos de Colab o variable de entorno).
+
+# Títulos de los juegos para mostrar nombres en vez de ids en el panel.
+def _titulos() -> dict[str, str]:
+    ruta = RAIZ / "datos" / "juegos.csv"
+    if not ruta.exists():
+        return {}
+    with ruta.open("r", encoding="utf-8", newline="") as archivo:
+        return {fila["juego_id"]: fila["titulo"] for fila in csv.DictReader(archivo)}
 
 
 # Usa una implementación temporal cuando los módulos de A aún no están integrados.
@@ -24,7 +39,8 @@ def analizar(texto: str) -> dict[str, Any]:
         from src.analista import analizar as analizar_real
         return analizar_real(texto)
     # Captura errores de importación o disponibilidad de servicio sin exponer detalles internos.
-    except Exception:
+    except Exception as error:
+        print("analizar falló:", error)
         # Devuelve una respuesta explícitamente marcada como temporal y válida para el contrato.
         return {
             "sentimiento": "neutra",
@@ -42,8 +58,9 @@ def perfil_juego(juego_id: str) -> dict[str, Any]:
     """Obtiene la ficha de un juego desde el módulo de A o devuelve un estado temporal."""
     try:
         from src.perfiles import perfil_juego as perfil_juego_real
-        return perfil_juego_real(juego_id)
-    except Exception:
+        return perfil_juego_real(juego_id) or {"mensaje": "Juego no encontrado en el catálogo."}
+    except Exception as error:
+        print("perfil_juego falló:", error)
         return {"juego_id": juego_id, "mensaje": "Ficha no disponible hasta integrar perfiles."}
 
 
@@ -53,18 +70,20 @@ def perfil_usuario(usuario_id: str) -> dict[str, Any]:
     try:
         from src.perfiles import perfil_usuario as perfil_usuario_real
         return perfil_usuario_real(usuario_id)
-    except Exception:
+    except Exception as error:
+        print("perfil_usuario falló:", error)
         return {"usuario_id": usuario_id, "mensaje": "Perfil no disponible hasta integrar datos."}
 
 
 # Conserva la firma compartida para el asesor de recomendaciones.
-def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict[str, Any]]:
-    """Solicita recomendaciones reales o comunica que el servicio aún no está integrado."""
+def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict[str, Any]] | None:
+    """Devuelve la lista de recomendaciones ([] si ningún juego cumple el pedido) o None si hubo un error."""
     try:
         from src.recomendador import recomendar as recomendar_real
         return recomendar_real(pedido, usuario_id)
-    except Exception:
-        return []
+    except Exception as error:
+        print("recomendar falló:", error)
+        return None
 
 
 # Conserva la firma compartida para los tres modelos de B.
@@ -73,7 +92,8 @@ def predecir_clasicos(texto: str) -> dict[str, str]:
     try:
         from src.clasicos import predecir_clasicos as predecir_real
         return predecir_real(texto)
-    except Exception:
+    except Exception as error:
+        print("predecir_clasicos falló:", error)
         return {"tfidf": "no disponible", "mlp": "no disponible", "transformer": "no disponible"}
 
 
@@ -86,9 +106,11 @@ def ejecutar_asesor(pedido: str, usuario_id: str) -> str:
     identificador = usuario_id.strip() or None
     # Solicita la lista de recomendaciones sin inventar juegos cuando el servicio falle.
     recomendaciones = recomendar(pedido.strip(), identificador)
-    # Informa de forma amable cuando A todavía no integró el recomendador o no hay caché.
+    # Distingue un error del servicio (None) de un pedido sin coincidencias ([]).
+    if recomendaciones is None:
+        return "El asesor no está disponible en este momento. Intenta de nuevo en unos segundos."
     if not recomendaciones:
-        return "El asesor no está disponible todavía. Integraremos el recomendador o una respuesta válida de caché antes de la demo."
+        return "No encontramos juegos que cumplan tu pedido (plataforma, precio o edad). Prueba con otros filtros."
     # Prepara el encabezado de la tabla de resultados.
     lineas = ["| Juego | ID | Razón | Ficha |", "|---|---|---|---|"]
     # Recorre como máximo tres recomendaciones, tal como pide el producto.
@@ -98,7 +120,7 @@ def ejecutar_asesor(pedido: str, usuario_id: str) -> str:
         titulo = str(recomendacion.get("titulo", juego_id))
         razon = str(recomendacion.get("razon", "Razón no disponible.")).replace("|", "/")
         ficha = perfil_juego(juego_id)
-        ficha_texto = str(ficha.get("descripcion", ficha.get("mensaje", "Ficha no disponible."))).replace("|", "/")
+        ficha_texto = str(ficha.get("resumen", ficha.get("mensaje", "Ficha no disponible."))).replace("|", "/")
         # Agrega una fila escapando saltos de línea para conservar el formato de Markdown.
         lineas.append(f"| {titulo} | {juego_id} | {razon} | {ficha_texto} |")
     # Une todas las filas para que Gradio las renderice como Markdown.
@@ -141,7 +163,9 @@ def cargar_panel() -> tuple[str, list[list[str]], list[list[str]]]:
         conteo = por_juego.setdefault(juego_id, [0, 0])
         conteo[0] += 1
         conteo[1] += int(fila.get("sentimiento") == "negativa")
-    juegos_negativos = [[juego, f"{neg / cantidad * 100:.1f}%"] for juego, (cantidad, neg) in por_juego.items() if cantidad]
+    titulos = _titulos()
+    ordenados = sorted(por_juego.items(), key=lambda item: item[1][1] / item[1][0] if item[1][0] else 0, reverse=True)
+    juegos_negativos = [[titulos.get(juego, juego), f"{neg / cantidad * 100:.1f}%"] for juego, (cantidad, neg) in ordenados if cantidad]
     # Separa las quejas por punto y coma para respetar el contrato de datos.
     quejas: dict[str, int] = {}
     for fila in filas:
@@ -161,7 +185,7 @@ with gr.Blocks(title="Tienda IA de Videojuegos") as demo:
     gr.Markdown("# Tienda IA de Videojuegos\nDemostración académica: recomendaciones y análisis de reseñas.")
     with gr.Tab("Asesor"):
         pedido = gr.Textbox(label="¿Qué buscas?", placeholder="Ej.: Quiero un RPG cooperativo para PC por menos de 40 dólares.")
-        usuario = gr.Textbox(label="Usuario ID (opcional)", placeholder="u_0001")
+        usuario = gr.Textbox(label="Usuario ID (opcional)", placeholder="Opcional, por ejemplo u_6099")
         boton_asesor = gr.Button("Buscar recomendaciones")
         resultado_asesor = gr.Markdown("Escribe una necesidad y pulsa el botón.")
         boton_asesor.click(ejecutar_asesor, inputs=[pedido, usuario], outputs=resultado_asesor)

@@ -1,2 +1,7 @@
 gradio>=5.0,<6.0
 pandas>=2.0,<3.0
+google-genai
+scikit-learn
+joblib
+transformers
+torch
