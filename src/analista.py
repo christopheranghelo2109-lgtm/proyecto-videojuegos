@@ -25,7 +25,7 @@ RUTA_DATOS = os.environ.get('RUTA_DATOS', 'datos')
 RUTA_CACHE = os.path.join(RUTA_DATOS, 'cache_llm.json')
 
 # Modelos en orden de preferencia. Cada uno tiene su propia cuota diaria gratuita.
-MODELOS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-4-hydrogen']
+MODELOS = ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite']
 
 CATEGORIAS = ['jugabilidad', 'graficos', 'historia', 'rendimiento', 'precio', 'multijugador', 'contenido', 'otro']
 TIPOS = ['casual', 'competitivo', 'narrativo', 'coleccionista', 'no_claro']
