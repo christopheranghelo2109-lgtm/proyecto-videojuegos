@@ -1,0 +1,6 @@
+cliente_id,pedido,plataforma,presupuesto_max,recomendacion_1,recomendacion_2,recomendacion_3,plataforma_ok,presupuesto_ok,edad_ok,razon_respaldada,resultado,observaciones
+c_competitivo,"Quiero un juego competitivo online para jugar ranked con mis amigos.",PC,60,,,,,,,,pendiente,"Completar tras integrar el catálogo y el recomendador."
+c_casual,"Busco algo relajado para jugar media hora después de clases.",Nintendo Switch,35,,,,,,,,pendiente,"Completar tras integrar el catálogo y el recomendador."
+c_familia,"Soy madre y necesito un juego apropiado para mi hijo de 8 años.",Nintendo Switch,50,,,,,,,,pendiente,"Verificar edad_minima menor o igual a 8 antes de aprobar."
+c_bajo_presupuesto,"Tengo poco dinero y quiero muchas horas de diversión.",PC,15,,,,,,,,pendiente,"Verificar precio menor o igual al presupuesto antes de aprobar."
+c_historias,"Quiero una historia que me deje pensando varios días.",PlayStation 5,70,,,,,,,,pendiente,"Respaldar la razón con descripción o reseñas del catálogo."

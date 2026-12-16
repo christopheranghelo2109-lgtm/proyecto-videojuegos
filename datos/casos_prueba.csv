@@ -1,0 +1,6 @@
+cliente_id,pedido,plataforma,presupuesto_max,que_esperamos
+c_competitivo,"Quiero un juego competitivo online para jugar ranked con mis amigos.",PC,60,"Tres opciones multijugador para PC, dentro del presupuesto y con razones relacionadas con competencia."
+c_casual,"Busco algo relajado para jugar media hora después de clases.",Nintendo Switch,35,"Opciones accesibles y adecuadas para sesiones cortas en Nintendo Switch."
+c_familia,"Soy madre y necesito un juego apropiado para mi hijo de 8 años.",Nintendo Switch,50,"Opciones con edad_minima menor o igual a 8 y sin contenido inapropiado según el catálogo."
+c_bajo_presupuesto,"Tengo poco dinero y quiero muchas horas de diversión.",PC,15,"Opciones de PC con precio menor o igual a 15 y explicación de su valor."
+c_historias,"Quiero una historia que me deje pensando varios días.",PlayStation 5,70,"Opciones de PlayStation 5 dentro del presupuesto cuya descripción o reseñas respalden la narrativa."
