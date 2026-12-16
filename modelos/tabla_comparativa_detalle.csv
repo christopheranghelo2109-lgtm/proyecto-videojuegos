@@ -1,0 +1,22 @@
+conjunto,referencia,modelo,n,accuracy,accuracy_sin_neutra,n_sin_neutra,predicciones_neutra,fuente,estado,nota
+test_75_25 (n=3000),sentimiento original,TF-IDF,3000.0,0.8587,0.8587,3000.0,0.0,notebook 02_linea_base; división 75/25 stratified random_state=42,medido,
+test_75_25 (n=3000),sentimiento original,MLP,3000.0,0.8837,0.8837,3000.0,0.0,notebook 02_linea_base; división 75/25 stratified random_state=42,medido,
+test_75_25 muestra 100,sentimiento original,TF-IDF,100.0,0.87,0.87,100.0,0.0,notebook 02_linea_base; subconjunto de 100 del test (random_state=42),medido,
+test_75_25 muestra 100,sentimiento original,MLP,100.0,0.88,0.88,100.0,0.0,notebook 02_linea_base; subconjunto de 100 del test (random_state=42),medido,
+test_75_25 muestra 100,sentimiento original,Transformer,100.0,0.82,0.9213,89.0,11.0,notebook 02_linea_base; subconjunto de 100 del test (random_state=42),medido,
+muestra_estratificada_320,sentimiento original,TF-IDF,320.0,0.9125,0.9125,320.0,0.0,notebook 02_linea_base; 8 por juego random_state=42,medido,
+muestra_estratificada_320,sentimiento original,MLP,320.0,0.95,0.95,320.0,0.0,notebook 02_linea_base; 8 por juego random_state=42,medido,
+muestra_estratificada_320,sentimiento original,Transformer,320.0,0.8156,0.9158,285.0,35.0,notebook 02_linea_base; 8 por juego random_state=42,medido,
+muestra_estratificada_320,sentimiento original,LLM,295.0,0.8915,0.9741,270.0,25.0,modelos/resumen_llm_notebook.json (salidas ejecutadas de A en Colab),medido,"295 de 320 reseñas analizadas por el LLM (faltan 25: j_019 2, j_020 8, j_021 8, j_022 7); neutra cuenta como error."
+set_oro_30,sentimiento original (reseñas.csv),TF-IDF,30.0,0.9333,0.9333,30.0,0.0,notebook 02_linea_base; datos/set_oro.csv,medido,
+set_oro_30,sentimiento original (reseñas.csv),MLP,30.0,0.9333,0.9333,30.0,0.0,notebook 02_linea_base; datos/set_oro.csv,medido,
+set_oro_30,sentimiento original (reseñas.csv),Transformer,30.0,0.7,0.875,24.0,6.0,notebook 02_linea_base; datos/set_oro.csv,medido,
+set_oro_30,sentimiento original (reseñas.csv),LLM,,,,,,pendiente,pendiente,falta datos/predicciones_llm.csv (copiar desde Drive)
+set_oro_30,etiqueta_final (mayoría humana),TF-IDF,,,,,,notebook 02_linea_base; datos/set_oro.csv,pendiente,"etiqueta_final vacía: pendiente etiquetado de A, B y C"
+set_oro_30,etiqueta_final (mayoría humana),MLP,,,,,,notebook 02_linea_base; datos/set_oro.csv,pendiente,"etiqueta_final vacía: pendiente etiquetado de A, B y C"
+set_oro_30,etiqueta_final (mayoría humana),Transformer,,,,,,notebook 02_linea_base; datos/set_oro.csv,pendiente,"etiqueta_final vacía: pendiente etiquetado de A, B y C"
+set_oro_30,etiqueta_final (mayoría humana),LLM,,,,,,notebook 02_linea_base; datos/set_oro.csv,pendiente,"etiqueta_final vacía: pendiente etiquetado de A, B y C"
+trampas_10,sentimiento_real (trampas.csv),TF-IDF,,,,,,pendiente,pendiente,falta datos/trampas.csv (archivo de Persona C)
+trampas_10,sentimiento_real (trampas.csv),MLP,,,,,,pendiente,pendiente,falta datos/trampas.csv (archivo de Persona C)
+trampas_10,sentimiento_real (trampas.csv),Transformer,,,,,,pendiente,pendiente,falta datos/trampas.csv (archivo de Persona C)
+trampas_10,sentimiento_real (trampas.csv),LLM,,,,,,pendiente,pendiente,falta datos/trampas.csv (archivo de Persona C)
