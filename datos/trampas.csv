@@ -1,0 +1,11 @@
+reseña_id,texto,sentimiento_real,por_que_es_trampa
+r_trampa_001,"Este personaje está roto; con dos golpes borra al jefe.",positiva,"En jerga gamer, roto puede significar muy fuerte y divertido, no que el juego tenga un error."
+r_trampa_002,"Es un souls, me hizo sufrir pero cada victoria se siente increíble.",positiva,"Souls alude a dificultad alta; el contexto final expresa satisfacción."
+r_trampa_003,"Pay to win descarado: el que paga gana las partidas.",negativa,"La expresión inglesa es una queja sobre ventaja competitiva obtenida con dinero."
+r_trampa_004,"Genial, otro parche que rompe todo. Justo lo que faltaba.",negativa,"El elogio aparente es sarcasmo; rompe todo expresa una falla grave."
+r_trampa_005,"El matchmaking está criminal hoy, me manda contra profesionales.",negativa,"Criminal es intensificador de una crítica al emparejamiento, no violencia real."
+r_trampa_006,"La campaña es corta pero pega fuerte; terminé llorando.",positiva,"Llorar se usa como reacción emocional favorable a la historia."
+r_trampa_007,"Mi PC parece avión con este juego, pero los gráficos son una locura.",neutra,"Combina una queja de rendimiento con elogio visual sin predominio claro."
+r_trampa_008,"Me carrearon toda la noche y la pasé brutal con el squad.",positiva,"Carrear significa que compañeros ayudaron a ganar; brutal es elogio en este contexto."
+r_trampa_009,"El jefe final está regalado, lo derroté sin aprender sus patrones.",negativa,"Regalado significa demasiado fácil y critica la falta de desafío."
+r_trampa_010,"No está mal... si te gusta pagar por contenido que debería venir incluido.",negativa,"La primera frase atenúa irónicamente una crítica a las microtransacciones."
