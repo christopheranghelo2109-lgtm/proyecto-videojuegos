@@ -17,6 +17,7 @@ _logreg: Any = None
 _mlp: Any = None
 _transformer: Any = None
 _lock = Lock()
+_lock_transformer = Lock()
 
 
 def _cargar_clasicos() -> None:
@@ -47,21 +48,17 @@ def _cargar_clasicos() -> None:
 def _cargar_transformer():
     """Carga perezosamente el pipeline multilingüe requerido por el contrato."""
     global _transformer
-    if _transformer is not None:
-        return _transformer
-    try:
-        from transformers import pipeline
-    except ImportError as exc:
-        raise RuntimeError(
-            "Falta transformers/torch para el modelo transformer. "
-            "Instala las dependencias y vuelve a intentarlo."
-        ) from exc
-    try:
-        _transformer = pipeline("sentiment-analysis", model=MODELO_TRANSFORMER)
-    except Exception as exc:
-        raise RuntimeError(
-            f"No se pudo cargar {MODELO_TRANSFORMER}; comprueba conexión y caché local: {exc}"
-        ) from exc
+    with _lock_transformer:
+        if _transformer is not None:
+            return _transformer
+        try:
+            from transformers import pipeline
+        except ImportError as exc:
+            raise RuntimeError("Falta transformers/torch. Instala las dependencias.") from exc
+        try:
+            _transformer = pipeline("sentiment-analysis", model=MODELO_TRANSFORMER)
+        except Exception as exc:
+            raise RuntimeError(f"No se pudo cargar {MODELO_TRANSFORMER}.") from exc
     return _transformer
 
 
@@ -83,20 +80,17 @@ def predecir_clasicos(texto: str) -> dict:
         X = _vectorizador.transform([texto])
         tfidf = str(_logreg.predict(X)[0])
         mlp = str(_mlp.predict(X)[0])
-        try:
-            resultado_transformer = _cargar_transformer()(texto, truncation=True)[0]
-            etiqueta = resultado_transformer.get("label", "")
-            estrellas = int(str(etiqueta).split()[0])
-            if not 1 <= estrellas <= 5:
-                raise ValueError("Número de estrellas inválido")
-            transformer = _estrella_a_sentimiento(estrellas)
-        except (RuntimeError, ValueError, IndexError, OSError):
-            transformer = "no disponible"
-        salida = {
-            "tfidf": tfidf,
-            "mlp": mlp,
-            "transformer": transformer,
-        }
+    # La descarga o inferencia del transformer no bloquea los modelos clásicos.
+    try:
+        resultado_transformer = _cargar_transformer()(texto, truncation=True)[0]
+        etiqueta = resultado_transformer.get("label", "")
+        estrellas = int(str(etiqueta).split()[0])
+        if not 1 <= estrellas <= 5:
+            raise ValueError("Número de estrellas inválido")
+        transformer = _estrella_a_sentimiento(estrellas)
+    except (RuntimeError, ValueError, IndexError, OSError, TypeError, AttributeError):
+        transformer = "no disponible"
+    salida = {"tfidf": tfidf, "mlp": mlp, "transformer": transformer}
     if not set(salida.values()) <= (_ETIQUETAS | {"no disponible"}):
         raise RuntimeError(f"Predicción inválida: {salida}")
     return salida

@@ -9,6 +9,8 @@ con MLPClassifier sobre el mismo conjunto de prueba. El vectorizador se ajusta
 from __future__ import annotations
 
 import json
+import re
+import warnings
 from pathlib import Path
 
 import joblib
@@ -30,7 +32,13 @@ def main() -> None:
     """Entrena los dos modelos y guarda artefactos y métricas reproducibles."""
     MODELOS.mkdir(parents=True, exist_ok=True)
     df = pd.read_csv(DATOS / "reseñas.csv", encoding="utf-8")
-    df = df.dropna(subset=["texto", "sentimiento"]).copy()
+    requeridas = {"reseña_id", "texto", "sentimiento"}
+    if not requeridas <= set(df.columns):
+        raise ValueError("Faltan columnas de entrenamiento")
+    if df[list(requeridas)].isna().any().any() or df["reseña_id"].duplicated().any():
+        raise ValueError("Hay reseñas incompletas o identificadores duplicados")
+    if not df["sentimiento"].isin(["positiva", "negativa", "neutra"]).all():
+        raise ValueError("Hay etiquetas de sentimiento desconocidas")
     textos = df["texto"].astype(str)
     etiquetas = df["sentimiento"].astype(str)
 
@@ -41,6 +49,13 @@ def main() -> None:
         stratify=etiquetas,
         random_state=RANDOM_STATE,
     )
+    # El split por ID puede compartir textos entre entrenamiento y prueba.
+    normalizar = lambda s: re.sub(r"\s+", " ", s.strip().lower())
+    textos_train = set(X_train.map(normalizar))
+    compartidos = int(X_test.map(normalizar).isin(textos_train).sum())
+    if compartidos:
+        warnings.warn(f"{compartidos} textos de prueba también aparecen en entrenamiento. "
+                      "Las métricas no son independientes por texto.", UserWarning)
 
     vectorizador = TfidfVectorizer(
         lowercase=True,
@@ -86,6 +101,7 @@ def main() -> None:
         "test_size": 0.25,
         "n_train": int(len(X_train)),
         "n_test": int(len(X_test)),
+        "textos_test_presentes_en_train": compartidos,
         "vectorizador": {
             "ngram_range": [1, 2],
             "min_df": 2,
@@ -115,7 +131,7 @@ def main() -> None:
                 "random_state": RANDOM_STATE,
             },
             "n_iter_": int(mlp.n_iter_),
-            "converged": bool(mlp.n_iter_ < mlp.max_iter),
+            "parada_antes_del_maximo": bool(mlp.n_iter_ < mlp.max_iter),
             "accuracy": float(accuracy_score(y_test, mlp.predict(X_test_tfidf))),
             "classification_report": classification_report(
                 y_test, mlp.predict(X_test_tfidf), labels=ETIQUETAS, output_dict=True, zero_division=0
@@ -133,3 +149,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

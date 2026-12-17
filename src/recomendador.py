@@ -87,12 +87,14 @@ def candidatos(pedido, usuario_id=None, maximo=15):
     perfiles._datos()
     f = extraer_filtros(pedido)
     c = perfiles.juegos.copy()
+    # No mostrar precios desconocidos como si fueran datos del catálogo.
+    c = c[c['precio'].notna()]
     if f['plataforma']:
         c = c[c['plataforma'].astype(str).str.split(';').apply(lambda ps: bool(set(ps) & f['plataforma']))]
     if f['presupuesto_usd'] is not None:
-        c = c[c['precio'] <= f['presupuesto_usd']]
+        c = c[c['precio'].notna() & (c['precio'] >= 0) & (c['precio'] <= f['presupuesto_usd'])]
     if f['edad'] is not None:
-        c = c[c['edad_minima'] <= f['edad']]
+        c = c[(c['edad_minima'] > 0) & (c['edad_minima'] <= f['edad'])]
     if f['multijugador']:
         c = c[c['multijugador']]
     fichas = []

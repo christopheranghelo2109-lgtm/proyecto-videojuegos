@@ -22,15 +22,25 @@ analizadas = None
 def cargar(juegos_df=None, analizadas_df=None):
     """Carga los datos (desde los CSV o desde DataFrames ya cargados). Llamarla de nuevo los actualiza."""
     global juegos, analizadas
-    juegos = juegos_df.copy() if juegos_df is not None else pd.read_csv(os.path.join(RUTA_DATOS, 'juegos.csv'))
-    analizadas = (analizadas_df.copy() if analizadas_df is not None
+    nuevos_juegos = juegos_df.copy() if juegos_df is not None else pd.read_csv(os.path.join(RUTA_DATOS, 'juegos.csv'))
+    nuevas_analizadas = (analizadas_df.copy() if analizadas_df is not None
                   else pd.read_csv(os.path.join(RUTA_DATOS, 'reseñas_analizadas.csv')))
-    for df, cols in [(juegos, ['juego_id']), (analizadas, ['juego_id', 'usuario_id'])]:
+    for df, cols in [(nuevos_juegos, ['juego_id']), (nuevas_analizadas, ['juego_id', 'usuario_id'])]:
         for c in cols:
+            if df[c].isna().any():
+                raise ValueError('Hay identificadores vacíos en los perfiles')
             df[c] = df[c].astype(str)                   # ids siempre como texto
-    juegos['precio'] = pd.to_numeric(juegos['precio'], errors='coerce').fillna(0)
-    juegos['edad_minima'] = pd.to_numeric(juegos['edad_minima'], errors='coerce').fillna(0).astype(int)
-    juegos['multijugador'] = juegos['multijugador'].astype(str).str.lower().isin(['true', '1', 'si', 'sí'])
+    if nuevos_juegos['juego_id'].duplicated().any():
+        raise ValueError('Hay juegos duplicados en el catálogo')
+    # Un precio desconocido permanece desconocido. Nunca equivale a un juego gratis.
+    nuevos_juegos['precio'] = pd.to_numeric(nuevos_juegos['precio'], errors='coerce')
+    nuevos_juegos.loc[~nuevos_juegos['precio'].between(0, float('inf'), inclusive='left'), 'precio'] = float('nan')
+    nuevos_juegos['edad_minima'] = pd.to_numeric(nuevos_juegos['edad_minima'], errors='coerce').fillna(0).astype(int)
+    valores = nuevos_juegos['multijugador'].astype(str).str.strip().str.lower()
+    if not valores.isin(['true', 'false', '1', '0', 'si', 'sí', 'no']).all():
+        raise ValueError('Hay valores de multijugador desconocidos')
+    nuevos_juegos['multijugador'] = valores.isin(['true', '1', 'si', 'sí'])
+    juegos, analizadas = nuevos_juegos, nuevas_analizadas
 
 
 def _datos():
@@ -40,7 +50,8 @@ def _datos():
 
 def _top(columna, n=3):
     """Las n categorías más repetidas (sin 'otro', que no informa nada)."""
-    c = Counter(x for v in columna.dropna() for x in str(v).split(';') if x and x != 'otro')
+    c = Counter(x for v in columna.dropna() for parte in str(v).split(';')
+                if (x := parte.strip()) and x != 'otro')
     return [k for k, _ in c.most_common(n)]
 
 

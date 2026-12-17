@@ -16,6 +16,11 @@ Requisitos:
 import json
 import os
 import time
+import tempfile
+import shutil
+import uuid
+import warnings
+from threading import RLock
 
 try:
     from google import genai
@@ -117,23 +122,51 @@ def cliente():
 
 
 def _cargar_cache():
-    if os.path.exists(RUTA_CACHE):
+    try:
         with open(RUTA_CACHE, encoding='utf-8') as f:
-            return json.load(f)
-    return {}
+            datos = json.load(f)
+        return datos if isinstance(datos, dict) else {}
+    except (OSError, UnicodeError, ValueError):
+        return {}
 
 
 cache = _cargar_cache()
+_lock_cache = RLock()
 
 
 def guardar_cache():
-    os.makedirs(RUTA_DATOS, exist_ok=True)
-    with open(RUTA_CACHE, 'w', encoding='utf-8') as f:
-        json.dump(cache, f, ensure_ascii=False, indent=1)
+    with _lock_cache:
+        os.makedirs(os.path.dirname(os.path.abspath(RUTA_CACHE)), exist_ok=True)
+        # Conservar el archivo ilegible antes de sustituirlo.
+        if os.path.isfile(RUTA_CACHE):
+            try:
+                with open(RUTA_CACHE, encoding='utf-8') as f:
+                    anterior = json.load(f)
+                if not isinstance(anterior, dict):
+                    raise ValueError('caché inválida')
+            except (UnicodeError, ValueError):
+                shutil.copy2(RUTA_CACHE, RUTA_CACHE + '.corrupt-' + uuid.uuid4().hex)
+        temporal = None
+        try:
+            with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', delete=False,
+                    dir=os.path.dirname(os.path.abspath(RUTA_CACHE))) as f:
+                temporal = f.name
+                json.dump(cache, f, ensure_ascii=False, indent=1)
+            os.replace(temporal, RUTA_CACHE)
+        finally:
+            if temporal and os.path.exists(temporal):
+                os.unlink(temporal)
+
+
+def _guardar_sin_interrumpir():
+    try:
+        guardar_cache()
+    except OSError:
+        warnings.warn('No se pudo guardar la caché; el resultado permanece en memoria.', RuntimeWarning)
 
 
 def registrar(modelo, respuesta, tipo, reseñas=None):
-    u = respuesta.usage_metadata
+    u = getattr(respuesta, 'usage_metadata', None)
     if u is None:
         return
     registro_tokens.append({'modelo': modelo, 'tipo': tipo, 'reseñas': reseñas,
@@ -145,14 +178,20 @@ def registrar(modelo, respuesta, tipo, reseñas=None):
 # ---------------------------------------------------------------- validación y manejo de errores
 def validar(d):
     """Revisa que el JSON cumpla el contrato; corrige lo menor y rechaza lo grave."""
+    if not isinstance(d, dict):
+        raise ValueError('respuesta inválida')
+    d = d.copy()
     if d.get('sentimiento') not in ('positiva', 'negativa', 'neutra'):
         raise ValueError('sentimiento inválido')
-    d['aspectos'] = [a for a in d.get('aspectos', []) if a in CATEGORIAS]
-    d['quejas'] = [q for q in d.get('quejas', []) if q in CATEGORIAS]
+    for campo in ('aspectos', 'quejas'):
+        if not isinstance(d.get(campo), list) or any(not isinstance(x, str) or x not in CATEGORIAS for x in d[campo]):
+            raise ValueError('categorías inválidas')
+        d[campo] = list(dict.fromkeys(d[campo]))
     if d.get('tipo_jugador') not in TIPOS:
         d['tipo_jugador'] = 'no_claro'
-    d['urgente'] = bool(d.get('urgente', False))
-    d['resumen'] = ' '.join(str(d.get('resumen', '')).split()[:12])   # máximo 12 palabras
+    if not isinstance(d.get('urgente'), bool) or not isinstance(d.get('resumen'), str):
+        raise ValueError('urgencia o resumen inválidos')
+    d['resumen'] = ' '.join(d['resumen'].split()[:12])
     return d
 
 
@@ -178,9 +217,14 @@ def saltar_modelo(modelo, e, en_vivo=False):
 # ---------------------------------------------------------------- funciones principales
 def analizar(texto: str) -> dict:
     """Analiza UNA reseña (uso en vivo: pestaña Laboratorio). Usa caché y modelos de respaldo."""
-    clave = str(texto).strip()
+    if not isinstance(texto, str) or not texto.strip():
+        raise ValueError('La reseña debe ser texto no vacío')
+    clave = texto.strip()
     if clave in cache:                                  # ya analizada: no gasta llamadas
-        return cache[clave]
+        try:
+            return validar(cache[clave])
+        except ValueError:
+            pass
     ultimo_error = None
     for modelo in MODELOS:
         for intento in range(3):
@@ -188,8 +232,9 @@ def analizar(texto: str) -> dict:
                 r = cliente().models.generate_content(model=modelo, contents=clave, config=CONFIG)
                 d = validar(json.loads(r.text))
                 registrar(modelo, r, 'analizar', 1)
-                cache[clave] = d
-                guardar_cache()
+                with _lock_cache:
+                    cache[clave] = d
+                    _guardar_sin_interrumpir()
                 return d
             except ValueError as e:                     # JSON roto o inválido → reintenta sin esperar
                 ultimo_error = e
@@ -202,9 +247,15 @@ def analizar(texto: str) -> dict:
     raise RuntimeError(f'No se pudo analizar la reseña: {ultimo_error}')
 
 
-def analizar_lote(textos):
+def _analizar_bloque(textos):
     """Analiza en UNA llamada las reseñas que no están en caché. Devuelve un dict por texto (None = pendiente)."""
-    pendientes = list(dict.fromkeys(str(t).strip() for t in textos if str(t).strip() not in cache))
+    def disponible(t):
+        try:
+            validar(cache.get(t))
+            return True
+        except ValueError:
+            return False
+    pendientes = list(dict.fromkeys(t for t in textos if t and not disponible(t)))
     if pendientes:
         mensaje = '\n'.join(f'[{i}] {t}' for i, t in enumerate(pendientes))
         for modelo in MODELOS:
@@ -214,17 +265,26 @@ def analizar_lote(textos):
                     r = cliente().models.generate_content(model=modelo, contents=mensaje, config=CONFIG_LOTE)
                     registrar(modelo, r, 'lote', len(pendientes))
                     for item in json.loads(r.text)['resultados']:
-                        i = item.pop('id')
-                        if 0 <= i < len(pendientes):
+                        if not isinstance(item, dict):
+                            continue
+                        item = item.copy()
+                        i = item.pop('id', None)
+                        if type(i) is int and 0 <= i < len(pendientes):
                             try:
-                                cache[pendientes[i]] = validar(item)
+                                validado = validar(item)
+                                with _lock_cache:
+                                    cache[pendientes[i]] = validado
                             except ValueError:
                                 pass                    # si una sale mal, queda pendiente
-                    guardar_cache()
-                    listo = True
+                    _guardar_sin_interrumpir()
+                    listo = all(disponible(t) for t in pendientes)
+                    if not listo:
+                        break
                     break
                 except Exception as e:
                     if saltar_modelo(modelo, e):
+                        break
+                    if intento == 2:
                         break
                     espera = 20 * (intento + 1)
                     print(f'⚠️ {modelo}: {str(e)[:70]} → espero {espera} s')
@@ -232,6 +292,20 @@ def analizar_lote(textos):
             if listo:
                 break
     return [cache.get(str(t).strip()) for t in textos]
+
+
+def analizar_lote(textos):
+    """Procesa bloques de hasta 25, conserva el orden y deja entradas inválidas pendientes."""
+    entradas = [t.strip() if isinstance(t, str) else '' for t in textos]
+    for inicio in range(0, len(entradas), 25):
+        _analizar_bloque(entradas[inicio:inicio + 25])
+    salida = []
+    for t in entradas:
+        try:
+            salida.append(validar(cache.get(t)) if t else None)
+        except ValueError:
+            salida.append(None)
+    return salida
 
 
 def construir_tabla(reseñas):
