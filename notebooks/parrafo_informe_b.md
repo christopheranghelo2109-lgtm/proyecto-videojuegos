@@ -25,3 +25,9 @@ Fórmula usada: `ahorro_bruto_Bs = (segundos_por_reseña × reseñas_por_mes ÷ 
 - Modelos clásicos y transformer: `notebooks/02_linea_base.ipynb`, `modelos/metricas_notebook.json`, `modelos/metricas_transformer.json`, `datos/tabla_comparativa.csv`.
 - LLM y validación: salidas ejecutadas de `03_analista_llm.ipynb` (Persona A, Colab) extraídas a `modelos/resumen_llm_notebook.json`; verificación de correlación y diferencia media en `notebooks/04_validacion_llm.ipynb` y `modelos/validacion_llm_resumen.json`.
 - ROI: `datos/roi_llm.csv` y `datos/roi_llm_sensibilidad.csv`.
+
+
+## Aclaración de auditoría
+
+La división por identificador conserva 19 reseñas de prueba cuyo texto normalizado también aparece en entrenamiento. En las 77 reseñas del test justo hay una coincidencia de texto con entrenamiento. Los resultados se mantienen como métricas históricas de la división por ID. El set de oro incluye 29 IDs de entrenamiento y uno de prueba. Solo B completó su columna de etiquetas; el consenso final sigue pendiente. Los resultados contra la etiqueta original de Steam no equivalen a una evaluación humana independiente. La auditoría se reproduce con `python src/auditar_datos.py`.
+
