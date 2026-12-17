@@ -1,0 +1,11 @@
+reseña_id,sentimiento_real,tfidf,mlp,transformer,llm
+r_trampa_001,positiva,negativa,negativa,negativa,positiva
+r_trampa_002,positiva,positiva,positiva,positiva,positiva
+r_trampa_003,negativa,negativa,negativa,negativa,negativa
+r_trampa_004,negativa,positiva,positiva,positiva,negativa
+r_trampa_005,negativa,negativa,negativa,negativa,negativa
+r_trampa_006,positiva,positiva,positiva,negativa,positiva
+r_trampa_007,neutra,negativa,positiva,neutra,positiva
+r_trampa_008,positiva,positiva,positiva,negativa,positiva
+r_trampa_009,negativa,positiva,positiva,positiva,positiva
+r_trampa_010,negativa,negativa,negativa,neutra,negativa
