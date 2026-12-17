@@ -6,11 +6,11 @@ Se prepararon 12 000 reseñas de 40 juegos: 8 482 positivas y 3 518 negativas. L
 
 ## Validación del LLM
 
-La ejecución guardada de Gemini analizó 295 de las 320 reseñas de la muestra de ocho por juego. Coincidió con la etiqueta original en 263 casos (89,2 %); 25 predicciones fueron neutras. Entre las 270 predicciones no neutras, la coincidencia fue 97,41 %. Estos resultados son provisionales hasta completar las 25 reseñas restantes.
+Gemini analizó las 320 reseñas de la muestra. Coincidió con la etiqueta original en 286 casos (89,38 %); 27 predicciones fueron neutras. Entre las 293 predicciones no neutras, la coincidencia fue 97,61 %.
 
 ## Tabla de los cuatro modelos
 
-En la muestra de 320 reseñas, TF-IDF obtuvo 91,25 %, MLP 95,00 % y transformer 81,56 % de coincidencia con las etiquetas originales. Gemini obtuvo 89,15 % sobre 295 reseñas, por lo que todavía no es una comparación sobre idénticos ejemplos. El cruce de sus predicciones disponibles con el test oficial contiene 70 reseñas; el archivo de trampas contiene 10 casos. La comparación contra el consenso del set de oro requiere las etiquetas humanas.
+En la muestra de 320 reseñas, TF-IDF obtuvo 91,25 %, MLP 95,00 %, transformer 81,56 % y Gemini 89,38 %. En el test justo de 77 reseñas, las coincidencias fueron 88,31 %, 90,91 %, 84,42 % y 88,31 %, respectivamente. En las 10 trampas obtuvieron 6, 6, 4 y 8 aciertos. La evaluación contra el consenso del set de oro requiere las etiquetas humanas.
 
 ## Retorno de inversión
 

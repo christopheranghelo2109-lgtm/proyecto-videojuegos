@@ -6,7 +6,7 @@ Trabajamos con 12 000 reseñas de 40 juegos, con 8 482 positivas y 3 518 negativ
 
 ## Tabla de los cuatro modelos
 
-En la muestra de ocho reseñas por juego, TF-IDF alcanzó 91,25 %, MLP 95,00 % y transformer 81,56 %. El LLM alcanzó 89,15 % sobre 295 de las 320 reseñas; la intersección disponible con el test oficial tiene 70 reseñas. Para comparar directamente los cuatro modelos hay que usar esas mismas reseñas y completar las 25 predicciones faltantes para la muestra completa.
+En la muestra de 320 reseñas, TF-IDF alcanzó 91,25 %, MLP 95,00 %, transformer 81,56 % y LLM 89,38 %. En el test justo de 77 reseñas, los resultados fueron 88,31 %, 90,91 %, 84,42 % y 88,31 %. En las 10 trampas acertaron 6, 6, 4 y 8 casos, respectivamente.
 
 ## Retorno de inversión
 
