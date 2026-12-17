@@ -43,7 +43,7 @@ def analizar(texto: str) -> dict[str, Any]:
         return analizar_real(texto)
     # Captura errores de importación o disponibilidad de servicio sin exponer detalles internos.
     except Exception as error:
-        print("analizar falló:", error)
+        print("analizar falló:", type(error).__name__)
         # Devuelve una respuesta explícitamente marcada como temporal y válida para el contrato.
         return {
             "sentimiento": "no disponible",
@@ -79,14 +79,10 @@ def perfil_usuario(usuario_id: str) -> dict[str, Any]:
 
 
 # Conserva la firma compartida para el asesor de recomendaciones.
-def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict[str, Any]] | None:
-    """Devuelve la lista de recomendaciones ([] si ningún juego cumple el pedido) o None si hubo un error."""
-    try:
-        from src.recomendador import recomendar as recomendar_real
-        return recomendar_real(pedido, usuario_id)
-    except Exception as error:
-        print("recomendar falló:", error)
-        return None
+def recomendar(pedido, usuario_id=None):
+    from src.asesor_validado import recomendar as recomendar_validado
+    return recomendar_validado(pedido, usuario_id)
+
 
 
 # Conserva la firma compartida para los tres modelos de B.
@@ -106,9 +102,15 @@ def ejecutar_asesor(pedido: str, usuario_id: str) -> str:
     if not pedido or not pedido.strip():
         return "Escribe qué juego buscas para recibir recomendaciones."
     # Convierte el campo opcional vacío en None para respetar la firma compartida.
-    identificador = usuario_id.strip() or None
+    identificador = (usuario_id or "").strip() or None
     # Solicita la lista de recomendaciones sin inventar juegos cuando el servicio falle.
-    recomendaciones = recomendar(pedido.strip(), identificador)
+    try:
+        recomendaciones = recomendar(pedido.strip(), identificador)
+    except ValueError as exc:
+        return str(exc)
+    except Exception as exc:
+        print("Asesor no disponible:", type(exc).__name__)
+        return "El asesor no está disponible. Revisa el catálogo e intenta de nuevo."
     # Distingue un error del servicio (None) de un pedido sin coincidencias ([]).
     if recomendaciones is None:
         return "El asesor no está disponible en este momento. Intenta de nuevo en unos segundos."
@@ -133,6 +135,10 @@ def ejecutar_asesor(pedido: str, usuario_id: str) -> str:
 def ejecutar_laboratorio(texto: str) -> list[list[str]]:
     """Muestra las cuatro salidas sin ocultar desacuerdos entre modelos."""
     # Solicita las predicciones de los modelos clásicos.
+    if not isinstance(texto, str) or not texto.strip():
+        return [["Entrada", "Escribe una reseña."]]
+    if len(texto) > 10000:
+        return [["Entrada", "La reseña supera 10 000 caracteres. Acórtala para comparar."]]
     clasicos = predecir_clasicos(texto)
     # Solicita el análisis LLM bajo la misma entrada.
     llm = analizar(texto)
@@ -152,8 +158,11 @@ def cargar_panel() -> tuple[str, list[list[str]], list[list[str]]]:
         aviso = "Aún no existe datos/reseñas_analizadas.csv. El panel se habilitará al integrar el análisis de A."
         return aviso, [], []
     # Abre el CSV con UTF-8 y DictReader para usar nombres de columna explícitos.
-    with RUTA_RESEÑAS_ANALIZADAS.open("r", encoding="utf-8", newline="") as archivo:
-        filas = list(csv.DictReader(archivo))
+    from src.validacion_panel import leer_panel
+    try:
+        filas = leer_panel(RUTA_RESEÑAS_ANALIZADAS)
+    except (OSError, UnicodeError, csv.Error, ValueError):
+        return "No se pudieron validar los indicadores. Revisa el CSV de reseñas.", [], []
     # Calcula los tres indicadores solicitados a partir de las filas disponibles.
     total = len(filas)
     negativas = sum(fila.get("sentimiento") == "negativa" for fila in filas)
