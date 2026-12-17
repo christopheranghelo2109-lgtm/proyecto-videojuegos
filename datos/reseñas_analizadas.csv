@@ -1,0 +1,296 @@
+reseña_id,usuario_id,juego_id,sentimiento,aspectos,quejas,tipo_jugador,urgente,resumen
+r_0204,u_6099,j_001,positiva,jugabilidad,,casual,False,Afirma que es su juego de puzzles favorito
+r_0267,u_10139,j_001,positiva,rendimiento,,no_claro,False,Recomienda el juego y destaca su buena optimización
+r_0153,u_6795,j_001,positiva,jugabilidad;historia;graficos;contenido;otro,,narrativo,False,"Considera que es una obra maestra por su historia, personajes y música"
+r_0010,u_1170,j_001,positiva,,,no_claro,False,Lo recomienda al cien por ciento y lo llama obra maestra
+r_0234,u_4890,j_001,positiva,otro,,no_claro,False,Elogia el doblaje latino del personaje
+r_0227,u_9789,j_001,positiva,,,casual,False,Disfruta jugando de forma relajada y tranquila
+r_0197,u_5663,j_001,positiva,historia;jugabilidad;contenido;graficos,,narrativo,False,Destaca la evolución de la historia y la jugabilidad respecto al primero
+r_0110,u_8975,j_001,negativa,,historia,narrativo,False,Critica duramente la historia y giros argumentales considerándolo inferior al original
+r_0504,u_8609,j_002,neutra,,,no_claro,False,Reseña escrita únicamente por una promoción de la tienda
+r_0567,u_10027,j_002,positiva,,,casual,False,Recomienda comprarlo con un arte ASCII diciendo que está bueno
+r_0453,u_8826,j_002,positiva,jugabilidad;multijugador,,casual,False,Destaca la buena jugabilidad y la extensa comunidad del juego
+r_0310,u_4121,j_002,positiva,multijugador,,casual,False,Lo califica de fantástico y muy divertido para jugar con amigos
+r_0534,u_11060,j_002,neutra,jugabilidad,multijugador;rendimiento,casual,False,Es divertido pero tarda mucho en conectar para jugar online
+r_0527,u_9842,j_002,positiva,contenido;jugabilidad,,casual,False,Resalta que es entretenido y ofrece infinitas posibilidades
+r_0497,u_6862,j_002,positiva,jugabilidad;multijugador,,casual,False,Le parece muy divertido para jugar con amigos y trolear
+r_0410,u_3661,j_002,neutra,jugabilidad,rendimiento;multijugador,casual,False,El juego divierte pero critica los tiempos de carga en servidores
+r_0804,u_2324,j_003,negativa,,rendimiento,no_claro,True,El juego se cierra inesperadamente en cada partida y no avanza
+r_0867,u_7848,j_003,positiva,jugabilidad;contenido,,casual,False,Recomienda este clásico que permite desarrollar una civilización completa
+r_0753,u_2470,j_003,positiva,jugabilidad,,casual,False,Elogia con ironía el realismo y las reacciones de la IA
+r_0610,u_2277,j_003,positiva,jugabilidad,,casual,False,Lo cataloga como el mejor juego clásico de estrategia por turnos
+r_0834,u_3825,j_003,positiva,jugabilidad,,casual,False,Lo considera un juegazo muy adictivo y excelente
+r_0827,u_3294,j_003,negativa,,jugabilidad;contenido,no_claro,False,Critica fuertemente la inteligencia artificial del juego y de su DLC
+r_0797,u_6040,j_003,positiva,jugabilidad,,casual,False,Advierte con humor que el juego es sumamente adictivo
+r_0710,u_1414,j_003,positiva,jugabilidad;contenido;historia,precio,casual,False,"Elogia la rejugabilidad y estrategia, criticando el precio de algunos DLCs"
+r_1104,u_6459,j_004,positiva,jugabilidad,,competitivo,False,Destaca la dificultad desafiante y lo adictivo de reintentarlo
+r_1167,u_9268,j_004,positiva,jugabilidad,,competitivo,False,Elogia al creador por la dificultad del juego
+r_1053,u_7647,j_004,positiva,jugabilidad,,competitivo,False,Juego muy difícil pero gratificante al avanzar
+r_0910,u_1577,j_004,positiva,jugabilidad,,casual,False,Excelente juego de plataformas clásico
+r_1134,u_8214,j_004,neutra,jugabilidad;rendimiento,precio,casual,False,Muy buen vicio pero su precio es caro
+r_1127,u_10092,j_004,negativa,,jugabilidad,casual,False,Podría ser increíble de no ser por sus controles
+r_1097,u_5662,j_004,positiva,jugabilidad;rendimiento,,casual,False,"Plataformas muy bueno, excelente control y optimización"
+r_1010,u_4722,j_004,positiva,jugabilidad,,competitivo,False,El juego mejora la habilidad en las teclas
+r_1404,u_2466,j_005,negativa,,precio,casual,False,Critica negativamente los mods de pago
+r_1467,u_9147,j_005,positiva,contenido,,casual,False,Juego con mucho contenido y horas de diversión
+r_1353,u_5976,j_005,negativa,,precio,casual,False,Rechazo total a los mods de pago
+r_1210,u_2338,j_005,positiva,historia,,narrativo,False,"Gran mundo, historia y exploración inigualable"
+r_1434,u_9475,j_005,positiva,,,no_claro,False,Lo mejor de lo mejor
+r_1427,u_4149,j_005,negativa,rendimiento,rendimiento;historia,narrativo,False,Skyrim funciona pero tiene bugs y problemas de guión
+r_1397,u_3331,j_005,positiva,,,casual,False,Celebra sarcásticamente la llegada de mods de pago
+r_1310,u_3345,j_005,negativa,,,no_claro,False,Comentario absurdo sin relacionarse con una reseña real
+r_1704,u_10876,j_006,negativa,rendimiento,rendimiento,casual,True,Tras la actualización el juego no abre
+r_1767,u_10088,j_006,positiva,contenido,,casual,False,Buen juego con gran variedad de armas y objetos
+r_1653,u_4316,j_006,positiva,,,casual,False,Juego muy adictivo y divertido con amigos
+r_1510,u_2272,j_006,negativa,,multijugador;precio,casual,False,Falta de información sobre la necesidad de programa externo para multijugador
+r_1734,u_7188,j_006,positiva,,,casual,False,Juego muy entretenido y adictivo
+r_1727,u_9302,j_006,negativa,,otro,casual,True,Problema de licencias donde dice que no lo ha comprado
+r_1697,u_2383,j_006,positiva,contenido,,casual,False,Tiene más contenido que Minecraft
+r_1610,u_7650,j_006,positiva,jugabilidad;multijugador,,casual,False,Agradable tanto en solitario como en cooperativo
+r_2004,u_7335,j_007,negativa,historia;graficos,historia,narrativo,False,Juego sobrevalorado con historia y ritmo flojos
+r_2067,u_3590,j_007,positiva,,,casual,False,Hermoso juego totalmente recomendable
+r_1953,u_1617,j_007,positiva,historia;precio;otro,,narrativo,False,"Elogia la historia, música y excelente relación calidad-precio"
+r_1810,u_0582,j_007,positiva,historia;otro,,narrativo,False,Le conmovió profundamente la historia y su música
+r_2034,u_1429,j_007,positiva,historia;jugabilidad,,narrativo,False,Juego divertido y con un final emotivo
+r_2027,u_3901,j_007,positiva,otro,,no_claro,False,"Juego precioso, le da puntuación perfecta"
+r_1997,u_6893,j_007,positiva,historia,,narrativo,False,Experiencia muy emotiva y reflexiva que recomienda comprar
+r_1910,u_0138,j_007,neutra,historia;otro,jugabilidad,narrativo,False,Historia maravillosa pero escasa interacción como videojuego
+r_2304,u_7819,j_008,positiva,graficos;historia;rendimiento,,casual,False,"Buena historia, gráficos correctos y sin bugs"
+r_2367,u_9875,j_008,positiva,precio,,no_claro,False,Considera que es una de sus mejores compras
+r_2253,u_8033,j_008,positiva,historia;otro,,narrativo,False,"Buen juego, emotivo y con traducción aceptable"
+r_2110,u_0712,j_008,positiva,jugabilidad;historia,,narrativo,False,Excelente aventura narrativa y de toma de decisiones
+r_2334,u_7111,j_008,positiva,historia;contenido,,narrativo,False,Excelente inicio de saga con gran historia y rejugabilidad
+r_2327,u_0040,j_008,negativa,,historia;otro,narrativo,False,Critica la irrelevancia de decisiones y falta de idioma
+r_2297,u_7898,j_008,positiva,historia,,narrativo,False,Destaca lo extremadamente emotivo que es
+r_2210,u_2240,j_008,positiva,historia;otro,,narrativo,False,"Juego emotivo, directo y muy creativo"
+r_2604,u_1947,j_009,negativa,jugabilidad,rendimiento,no_claro,True,El juego se cierra continuamente en menos de un minuto
+r_2667,u_9603,j_009,positiva,contenido;jugabilidad,,casual,False,Cumple muy bien su función para quienes disfrutan campañas
+r_2553,u_0898,j_009,negativa,,jugabilidad;graficos,no_claro,False,Critica su excesiva complejidad y el estilo de gráficos
+r_2410,u_0635,j_009,positiva,graficos;contenido;jugabilidad,rendimiento,narrativo,False,Gran juego y campaña pero con bajones de FPS
+r_2634,u_10814,j_009,positiva,otro,,no_claro,False,Le encanta el juego
+r_2627,u_4761,j_009,negativa,,rendimiento,no_claro,True,La última actualización crashea el juego haciéndolo injugable
+r_2597,u_7239,j_009,negativa,,rendimiento,no_claro,True,El juego dice estar en ejecución pero no abre
+r_2510,u_3968,j_009,positiva,otro,,no_claro,False,Considera que es lo mejor de la saga
+r_2904,u_5204,j_010,positiva,contenido,contenido,casual,False,Le gusta pero pide que agreguen un contenido específico
+r_2967,u_6984,j_010,positiva,precio,,casual,False,Entusiasmado por el precio sumamente bajo
+r_2853,u_4238,j_010,negativa,multijugador,contenido,casual,False,Misiones muy repetitivas a pesar del multijugador
+r_2710,u_2810,j_010,positiva,multijugador;contenido,,competitivo,False,Es más largo y divertido jugando con amigos
+r_2934,u_8642,j_010,positiva,jugabilidad,,casual,False,Divertido simulador de crímenes sin culpa
+r_2927,u_9018,j_010,positiva,jugabilidad,,competitivo,False,Muy buen juego de disparos y habilidad
+r_2897,u_10449,j_010,positiva,rendimiento;contenido,precio,casual,False,"Buen rendimiento y variedad, pero DLCs caros"
+r_2810,u_8580,j_010,positiva,,,no_claro,False,Juego asombroso
+r_3204,u_7291,j_011,positiva,jugabilidad,,competitivo,False,Excelente survival con gran dificultad
+r_3267,u_6417,j_011,positiva,jugabilidad;contenido,,competitivo,False,Gran reto y muchas horas de aventura
+r_3153,u_3076,j_011,positiva,jugabilidad;contenido,,casual,False,Entretenido para buscar cosas y crear campamento
+r_3010,u_0446,j_011,positiva,precio,,competitivo,False,"Gran juego, excelente precio en oferta"
+r_3234,u_8869,j_011,positiva,jugabilidad,,casual,False,Muy bueno para jugar relajado
+r_3227,u_1746,j_011,positiva,jugabilidad,,competitivo,False,"Excelente, adictivo tras superar la dificultad inicial"
+r_3197,u_6792,j_011,positiva,,,no_claro,False,Recomiendan comprar la versión together
+r_3110,u_4445,j_011,positiva,jugabilidad,,casual,False,Muy viciante y entretenido
+r_3504,u_10044,j_012,positiva,,,no_claro,False,Reseña para conseguir insignia
+r_3567,u_5954,j_012,positiva,,,no_claro,False,El mejor juego de la historia
+r_3453,u_3992,j_012,negativa,historia,multijugador;jugabilidad,competitivo,False,Multijugador injugable y mala IA
+r_3310,u_1129,j_012,positiva,,,coleccionista,False,Conserva la calidad y trae buenos recuerdos
+r_3534,u_5424,j_012,positiva,historia,,narrativo,False,Considerado una obra de cultura
+r_3527,u_3695,j_012,negativa,,rendimiento,no_claro,False,Va muy lento y no funciona bien en Steam
+r_3497,u_2767,j_012,negativa,contenido;graficos,multijugador;rendimiento,competitivo,False,Buenas expansiones pero graves problemas de lag online
+r_3410,u_3385,j_012,negativa,,rendimiento,no_claro,True,Da errores y no permite conectar al juego
+r_3804,u_7595,j_013,positiva,jugabilidad,,casual,False,Excelente para pasarla bien conduciendo
+r_3867,u_7686,j_013,negativa,,jugabilidad;multijugador;precio,casual,False,"Aburrido, caro y con problemas de conducción y online"
+r_3753,u_10461,j_013,positiva,rendimiento,,casual,False,Gran simulador que funciona en equipos modestos
+r_3610,u_6369,j_013,positiva,graficos,,casual,False,Muy realista y divertido
+r_3834,u_9305,j_013,negativa,jugabilidad,rendimiento,no_claro,True,No le deja entrar por un error tras un tiempo sin jugar
+r_3827,u_4244,j_013,positiva,contenido,,no_claro,False,"Elogia las modificaciones de camiones, paisajes y contenido DLC"
+r_3797,u_6588,j_013,negativa,jugabilidad,rendimiento,casual,True,Buen simulador pero crashea y se sale en cada entrega
+r_3710,u_3431,j_013,negativa,,rendimiento,no_claro,False,Perdió todo su progreso de nivel 30 a nivel 1
+r_4104,u_8751,j_014,positiva,jugabilidad;historia,,no_claro,False,Considera que es el mejor juego de estrategia histórica
+r_4167,u_11335,j_014,positiva,historia;jugabilidad,,narrativo,False,Muy acertado en lo histórico y complejo de aprender
+r_4053,u_9654,j_014,positiva,jugabilidad,,no_claro,False,Considera que es el mejor juego de estrategia del mundo
+r_3910,u_1073,j_014,positiva,jugabilidad,precio,competitivo,False,Obra maestra de gran estrategia pero critica la política de DLCs
+r_4134,u_1566,j_014,positiva,jugabilidad;contenido,precio,competitivo,False,Excelente variedad estratégica pero los DLCs son excesivamente caros
+r_4127,u_0686,j_014,negativa,,precio,no_claro,False,Rechaza las políticas de suscripción de DLCs
+r_4097,u_4683,j_014,positiva,jugabilidad;precio,,coleccionista,False,Gran juego de estrategia con horas de contenido y buen precio
+r_4010,u_7539,j_014,negativa,jugabilidad;contenido,precio;jugabilidad,competitivo,False,Excelente rejugabilidad arruinada por DLCs desbalanceados y pay to win
+r_4404,u_5274,j_015,positiva,jugabilidad,,no_claro,False,Lo considera una auténtica joya
+r_4467,u_11106,j_015,positiva,jugabilidad,,casual,False,El mejor juego de sellar pasaportes según el usuario
+r_4353,u_10106,j_015,neutra,jugabilidad,contenido,no_claro,False,Buena propuesta pero se vuelve repetitivo con casos similares
+r_4210,u_0718,j_015,positiva,jugabilidad,,casual,False,Recomendado para amantes de juegos clásicos de la vieja escuela
+r_4434,u_10281,j_015,positiva,jugabilidad;historia;contenido,,narrativo,False,"Excelente historia, mecánicas entretenidas y más de 20 finales"
+r_4427,u_7616,j_015,positiva,jugabilidad;historia,,narrativo,False,Muy buen juego con múltiples finales alternativos
+r_4397,u_5299,j_015,positiva,otro,,no_claro,False,Elogio al juego haciendo referencia a sus personajes
+r_4310,u_6498,j_015,positiva,historia;jugabilidad,,narrativo,False,Experiencia genuina y tensa con gran historia y humor satírico
+r_4704,u_6535,j_016,negativa,,rendimiento;precio,casual,False,Mal rendimiento con tiempos de carga excesivos y precio injustificado
+r_4767,u_10950,j_016,negativa,,otro,casual,False,Fue baneado por tocar una canción en el piano
+r_4653,u_9843,j_016,positiva,jugabilidad,,no_claro,False,Le parece un juego estupendo
+r_4510,u_5407,j_016,positiva,graficos;jugabilidad;multijugador,,competitivo,False,Gran juego de supervivencia multijugador con buenos gráficos
+r_4734,u_7575,j_016,positiva,jugabilidad,,casual,False,Le encanta el juego al máximo
+r_4727,u_11086,j_016,positiva,jugabilidad;contenido,contenido,casual,False,Le gusta mucho el juego pero sugiere más contenido y mecánicas acuáticas
+r_4697,u_3296,j_016,positiva,jugabilidad,,casual,False,Juego divertido y estresante que motiva a seguir jugando
+r_4610,u_7565,j_016,negativa,,rendimiento,no_claro,True,El juego se cuelga constantemente en su equipo Mac
+r_5004,u_9559,j_017,positiva,contenido,,no_claro,False,"Juego excelente, completo y muy recomendable"
+r_5067,u_9448,j_017,positiva,graficos;contenido,,casual,False,Le encanta la decoración realista y las continuas actualizaciones
+r_4953,u_10471,j_017,negativa,,rendimiento;precio,no_claro,True,El juego crashea tras quince minutos y no puede jugarlo
+r_4810,u_3640,j_017,positiva,jugabilidad;contenido,jugabilidad,casual,False,Gran simulador accesible y entretenido con buen soporte de mods
+r_5034,u_8854,j_017,negativa,jugabilidad,jugabilidad,competitivo,False,El pésimo sistema de tráfico arruina por completo la experiencia
+r_5027,u_1625,j_017,positiva,jugabilidad,,no_claro,False,"Elogia la libertad, complejidad, profundidad y realismo del juego"
+r_4997,u_4702,j_017,negativa,,jugabilidad,casual,False,"Le parece poco adictivo y nada intuitivo, prefiere SimCity"
+r_4910,u_3389,j_017,positiva,jugabilidad;contenido,,casual,False,Juego entretenido de gestión que permite crear y modificar assets propios
+r_5304,u_9194,j_018,positiva,jugabilidad,,competitivo,False,Recomienda el juego a quienes disfruten de los desafíos difíciles
+r_5367,u_4737,j_018,positiva,jugabilidad,,competitivo,False,"Divertido, innovador y muy difícil, aunque el azar sea adverso"
+r_5253,u_7314,j_018,positiva,historia;jugabilidad;otro,,narrativo,False,"Gran juego con buena música, ambientación, personajes y adecuada dificultad"
+r_5110,u_4412,j_018,positiva,jugabilidad,,competitivo,False,Explica la dificultad del juego y cómo prepararse adecuadamente
+r_5334,u_1799,j_018,positiva,jugabilidad,,no_claro,False,Lo considera el mejor roguelike que ha jugado jamás
+r_5327,u_1970,j_018,positiva,historia;jugabilidad;otro,,narrativo,False,Destaca su sublime ambientación de Lovecraft y su gran jugabilidad
+r_5297,u_2931,j_018,negativa,,otro,no_claro,False,Pide reembolso por pésima traducción de los subtítulos al gallego
+r_5210,u_6748,j_018,negativa,jugabilidad,precio,no_claro,False,Critica negativamente la política abusiva de venta de DLCs
+r_5604,u_2960,j_019,positiva,graficos;jugabilidad,,casual,False,Supervivencia muy recomendada con hermosos paisajes submarinos
+r_5667,u_10446,j_019,positiva,jugabilidad,,casual,False,El juego da mucho miedo pero es genial y excelente
+r_5553,u_9726,j_019,positiva,graficos;historia;jugabilidad,,narrativo,False,Supervivencia bonita estéticamente con una historia simple pero interesante
+r_5410,u_0390,j_019,neutra,graficos;otro,contenido,casual,False,Gráficos espectaculares pero aburre rápido al faltarle todavía desarrollo
+r_5634,u_7706,j_019,positiva,jugabilidad,rendimiento,no_claro,False,Juegazo que vale la pena a pesar de tener bugs
+r_5627,u_3104,j_019,positiva,jugabilidad,graficos;rendimiento,casual,False,Magnífico juego de supervivencia que compensa sus fallos visuales
+r_6410,u_3016,j_022,negativa,,jugabilidad;contenido,casual,False,La nueva actualización arruinó el juego haciéndolo tedioso
+r_6804,u_1295,j_023,positiva,contenido,,no_claro,False,Sigue siendo un gran juego
+r_6867,u_9523,j_023,positiva,jugabilidad,,casual,False,Muy buen juego para pasar el tiempo
+r_6753,u_2486,j_023,negativa,,contenido,casual,False,El juego aburre rápido
+r_6610,u_0840,j_023,negativa,graficos,jugabilidad;precio;multijugador,competitivo,False,"Lamentable, caro y con mala IA"
+r_6834,u_3611,j_023,positiva,contenido,,coleccionista,False,Un clásico con muchísimas horas de juego
+r_6827,u_6864,j_023,positiva,contenido,,competitivo,False,Mejor que otros juegos de la saga
+r_6797,u_0325,j_023,positiva,multijugador,,casual,False,Muy buen juego cooperativo
+r_6710,u_6592,j_023,positiva,jugabilidad;graficos;contenido,,competitivo,False,Excelentes cambios y frescura respecto a entregas anteriores
+r_7104,u_3948,j_024,positiva,historia,,narrativo,False,Mejor RPG jamás hecho
+r_7167,u_4019,j_024,negativa,,contenido,casual,False,Muy malo y super aburrido
+r_7053,u_4380,j_024,positiva,contenido,,competitivo,False,Increíble y gran juegazo
+r_6910,u_7783,j_024,negativa,,rendimiento;precio,casual,False,El juego se traba y se cierra inesperadamente
+r_7134,u_9204,j_024,positiva,,,no_claro,False,Recomienda comprarlo sin dudar
+r_7127,u_6315,j_024,negativa,historia,jugabilidad;rendimiento,narrativo,False,Buenos gráficos pero mala jugabilidad y muchos bugs
+r_7097,u_4618,j_024,negativa,,otro,casual,False,No le gustó que esté en inglés
+r_7010,u_6224,j_024,negativa,,jugabilidad,competitivo,False,Controles y motor de colisiones terribles
+r_7404,u_5597,j_025,positiva,contenido,,casual,False,Increíble juego para dedicarle mucho tiempo
+r_7467,u_7684,j_025,positiva,jugabilidad,,competitivo,False,Juego desafiante que lleva al límite
+r_7353,u_3903,j_025,positiva,historia;contenido,,narrativo,False,Excelente gestión con historia profunda y decisiones morales
+r_7210,u_3303,j_025,positiva,jugabilidad,,competitivo,False,Muy bueno pero difícil si tomas malas decisiones
+r_7434,u_6387,j_025,positiva,jugabilidad,,competitivo,False,Puto juegazo de estrategia en tiempo real
+r_7427,u_3445,j_025,negativa,,,no_claro,False,Este juego es una mierda
+r_7397,u_8924,j_025,positiva,,,casual,False,Juego tremendo y divertido
+r_7310,u_1150,j_025,positiva,jugabilidad,,competitivo,False,"Desolador, difícil y encanta"
+r_7704,u_9454,j_026,positiva,,,no_claro,False,Dice que es un juegazo
+r_7767,u_11298,j_026,negativa,,multijugador,no_claro,False,No puede jugar con amigos y no le gusta
+r_7653,u_2613,j_026,neutra,contenido;jugabilidad;multijugador;graficos,precio,no_claro,False,"Elogia contenido, mods y gráficos, pero lo ve mala inversión"
+r_7510,u_7536,j_026,neutra,otro,rendimiento,no_claro,False,Le encanta el juego pero le va con lag
+r_7734,u_10017,j_026,positiva,graficos;jugabilidad,,no_claro,False,"Elogia los gráficos, el farmeo, tameo y combate"
+r_7727,u_7862,j_026,neutra,otro,rendimiento,no_claro,False,"Requiere buen PC para disfrutarlo, si no va mal"
+r_7697,u_7552,j_026,neutra,jugabilidad;contenido,multijugador;rendimiento,no_claro,False,"Muy bueno y variado, pero con abusones en PvP y mala optimización"
+r_7610,u_3864,j_026,positiva,precio,,no_claro,False,"Muy recomendado, considera que el precio lo vale"
+r_8004,u_9301,j_027,positiva,jugabilidad,,no_claro,False,No se cansa de jugarlo
+r_8067,u_11282,j_027,negativa,,otro,no_claro,False,Critica la falta de atención a las cuentas
+r_7953,u_1942,j_027,neutra,jugabilidad;graficos,rendimiento;multijugador,competitivo,False,"Buena jugabilidad y gráficos, pero arruinado por hackers y bugs"
+r_7810,u_7638,j_027,neutra,jugabilidad,multijugador,no_claro,False,"Muy viciante y bueno, pero con muchos hackers"
+r_8034,u_10937,j_027,positiva,,,no_claro,False,Le parece un buen juego e interesante
+r_8027,u_7112,j_027,negativa,,rendimiento,no_claro,False,Se queja de que tiene demasiados bugs
+r_7997,u_8436,j_027,positiva,contenido;multijugador,,no_claro,False,"Muy recomendado, especialmente para jugar con amigos"
+r_7910,u_6684,j_027,neutra,jugabilidad;contenido,rendimiento,no_claro,False,"Divertido y con contenido, pero con bugs y altos requisitos"
+r_8304,u_7260,j_028,positiva,historia,,narrativo,False,Disfruta de la buena historia aunque no la termina
+r_8367,u_0804,j_028,negativa,,jugabilidad,no_claro,False,Tuvo mucho marketing pero le parece un mal juego
+r_8253,u_2548,j_028,negativa,,otro,no_claro,False,Crítica negativa con arte ASCII contra Creation Club
+r_8110,u_0657,j_028,neutra,graficos;contenido,jugabilidad,no_claro,False,"Critica cambios en la saga, aunque destaca gráficos y editor"
+r_8334,u_2299,j_028,positiva,jugabilidad,,no_claro,False,"Muy bueno y entretenido, lo jugó en dos plataformas"
+r_8327,u_9700,j_028,positiva,contenido;jugabilidad,,no_claro,False,"Muy entretenido, destaca la gran cantidad de misiones secundarias"
+r_8297,u_4837,j_028,positiva,jugabilidad,,no_claro,False,Le parece un juego entretenido
+r_8210,u_4163,j_028,negativa,,precio,casual,False,Rechazo total a los mods de pago
+r_8604,u_8731,j_029,positiva,multijugador;jugabilidad,,casual,False,Divertido para jugar con amigos y reírse
+r_8667,u_5495,j_029,neutra,jugabilidad,jugabilidad;rendimiento,competitivo,False,"Muy divertido, pero pide arreglar asesinos rotos y hitboxes bugueadas"
+r_8553,u_11027,j_029,neutra,jugabilidad;precio,multijugador;rendimiento,casual,False,"Buen juego y barato, pero la comunidad y los desconectes arruinan la"
+r_8410,u_3133,j_029,positiva,jugabilidad;multijugador,multijugador,casual,False,"Juego divertidísimo con amigos, solo falta agilizar la búsqueda de partidas"
+r_8634,u_0164,j_029,positiva,jugabilidad,,no_claro,False,Le gusta el juego a pesar de la expresión
+r_8627,u_4133,j_029,positiva,jugabilidad,,competitivo,False,Está muy viciado jugando como asesino
+r_8597,u_11374,j_029,positiva,jugabilidad,,casual,False,Muy divertido y ayuda a aprender a jugar rápido
+r_8510,u_9909,j_029,positiva,jugabilidad,,casual,False,"Muy buen juego, pide las películas de los killers"
+r_8904,u_7873,j_030,negativa,,jugabilidad,no_claro,False,El cliente detesta completamente el juego
+r_8967,u_9154,j_030,positiva,otro,,no_claro,False,El juego superó sus expectativas
+r_8853,u_5155,j_030,negativa,historia,jugabilidad;historia;precio;contenido,narrativo,False,Historia aburrida en inglés y jugabilidad poco retadora al principio
+r_8710,u_3941,j_030,positiva,historia;jugabilidad;otro,,narrativo,False,"Juego sorprendente con gran historia, mecánicas y banda sonora"
+r_8934,u_8780,j_030,positiva,historia;jugabilidad;otro,,narrativo,False,"Obra maestra con gran historia, rutas y hermosa banda sonora"
+r_8927,u_8755,j_030,negativa,,contenido,casual,False,El juego aburre después de diez minutos
+r_8897,u_8222,j_030,negativa,,rendimiento,no_claro,True,Tras la batalla de Toriel se reinicia y entra en bucle
+r_8810,u_4714,j_030,neutra,historia;otro,jugabilidad,narrativo,False,"Buena música e historia, pero rompe mucho la cuarta pared"
+r_9204,u_2200,j_031,positiva,historia;contenido,,coleccionista,False,Encantado con la historia y las múltiples variables históricas
+r_9267,u_3573,j_031,negativa,,graficos,casual,False,Se arrepiente de las horas invertidas en un juego desagradable
+r_9153,u_3170,j_031,neutra,jugabilidad,precio,casual,False,"Molesto por los DLCs necesarios, pero el juego es muy divertido"
+r_9010,u_3649,j_031,positiva,jugabilidad,,competitivo,False,"Juego simple, muy bueno y altamente recomendado para estrategia"
+r_9234,u_11072,j_031,positiva,,,no_claro,False,"Considera el juego precioso, hermoso y perfecto"
+r_9227,u_8853,j_031,negativa,,rendimiento;contenido,competitivo,False,Los cambios semanales y problemas de balance impiden jugar bien
+r_9197,u_11373,j_031,negativa,,rendimiento,no_claro,True,No puede jugar porque da fallo en el lanzamiento
+r_9110,u_10385,j_031,positiva,historia;precio;contenido,precio,narrativo,False,"Preciso históricamente y divertido, aunque los DLCs y tutoriales fallan"
+r_9504,u_5630,j_032,neutra,jugabilidad,rendimiento;multijugador,competitivo,False,El juego es genial pero los servidores son pésimos
+r_9567,u_11513,j_032,negativa,,jugabilidad,no_claro,False,El juego no era lo que esperaba
+r_9453,u_7696,j_032,positiva,contenido;multijugador,,casual,False,Le agrada mucho por sus misiones y modo cooperativo
+r_9310,u_4569,j_032,negativa,,precio,no_claro,False,Se arrepiente de haber gastado su dinero en el juego
+r_9534,u_3723,j_032,negativa,,jugabilidad;contenido;precio,no_claro,False,"Critica la lentitud, el grindeo excesivo y los altos precios"
+r_9527,u_11270,j_032,positiva,jugabilidad,,casual,False,"Juego muy adictivo, relajante y entretenido para pasar horas"
+r_9497,u_10845,j_032,neutra,jugabilidad,historia;contenido,casual,False,"Le resulta adictivo para pasar el rato, pero no le interesa la"
+r_9410,u_7484,j_032,positiva,otro,,casual,False,Excelente juego para relajarse y disfrutar de la tranquilidad
+r_9804,u_9613,j_033,positiva,contenido;jugabilidad,,no_claro,False,"Lo considera el mejor RPG, con casi 100 horas de juego"
+r_9867,u_2514,j_033,positiva,historia;jugabilidad;contenido,,narrativo,False,Obra maestra que mejora la historia y habilidades respecto al anterior
+r_9753,u_1555,j_033,positiva,jugabilidad;multijugador,,no_claro,False,Gran juego de rol de fantasía muy disfrutable con amigos
+r_9610,u_2416,j_033,neutra,jugabilidad,otro,narrativo,False,"Mejora el combate, pero lamenta que no esté en español"
+r_9834,u_9708,j_033,positiva,multijugador;contenido,,no_claro,False,Muy recomendado para jugar horas de aventuras con amigos
+r_9827,u_3563,j_033,positiva,jugabilidad;contenido,,narrativo,False,Grandísimo RPG con miles de posibilidades para fans del rol clásico
+r_9797,u_9805,j_033,positiva,contenido;jugabilidad,,no_claro,False,"Ideal para amantes del RPG clásico, con más de 200 horas"
+r_9710,u_1836,j_033,positiva,historia;contenido,,narrativo,False,Obra maestra del rol con un universo y compañeros rejugables
+r_10104,u_10583,j_034,negativa,,otro,no_claro,False,Considera que el juego es una porquería
+r_10167,u_10358,j_034,positiva,otro,,no_claro,False,Recomienda comprar el juego porque está bueno
+r_10053,u_8424,j_034,positiva,jugabilidad;contenido;multijugador,,casual,False,"Divertido juego con excelentes físicas, puzles creativos y multijugador"
+r_9910,u_0773,j_034,positiva,multijugador,,casual,False,Muy buen juego para reír y pasar el rato con amigos
+r_10134,u_11394,j_034,positiva,,,casual,False,Recomienda comprarlo con un arte ASCII diciendo que está bueno
+r_10127,u_9505,j_034,neutra,,,no_claro,False,Reseña sin texto comprensible
+r_10097,u_11310,j_034,negativa,,rendimiento,no_claro,True,El juego crashea su computadora al entrar y no puede jugar
+r_10010,u_10764,j_034,positiva,multijugador;precio,,casual,False,Recomienda jugarlo con amigos por las risas; vale la pena
+r_10404,u_7479,j_035,positiva,otro,,no_claro,False,Afirma que es el mejor juego del mundo
+r_10467,u_2423,j_035,negativa,,rendimiento,no_claro,False,Critica que mantiene los mismos bugs que el juego original
+r_10353,u_9650,j_035,positiva,jugabilidad;contenido,,no_claro,False,"Excelente jugabilidad, mecánicas y mucho contenido para hacer"
+r_10210,u_6070,j_035,negativa,,rendimiento;graficos,no_claro,False,Innecesario frente al original con mods; persisten bugs y crashes
+r_10434,u_6247,j_035,positiva,contenido,,no_claro,False,Mundo enorme con miles de cosas por hacer y aventuras
+r_10427,u_3155,j_035,positiva,jugabilidad,,competitivo,False,El mejor juego probado nunca
+r_10397,u_8989,j_035,positiva,graficos;historia;jugabilidad,jugabilidad,casual,False,Gráficos increíbles y misiones divertidas a pesar de algún jefe difícil
+r_10310,u_4473,j_035,negativa,,precio,no_claro,False,Rechazo total a los mods de pago
+r_10704,u_4903,j_036,positiva,jugabilidad,,no_claro,False,Juego entretenido digno de nominación
+r_10767,u_1477,j_036,positiva,contenido,,no_claro,False,Actualizaciones constantes
+r_10653,u_7766,j_036,negativa,,multijugador,competitivo,False,Partidas arruinadas por la presencia de hackers
+r_10510,u_1982,j_036,negativa,,rendimiento,competitivo,False,Pésima optimización gráfica que exige requisitos muy altos
+r_10734,u_7187,j_036,positiva,jugabilidad,,competitivo,False,El mejor battle royale probado
+r_10727,u_6159,j_036,negativa,,rendimiento,no_claro,False,Lleno de bugs y con pésima optimización
+r_10697,u_7238,j_036,positiva,jugabilidad;rendimiento,rendimiento,competitivo,False,Buena compra para jugadores tácticos y reales
+r_10610,u_6326,j_036,positiva,contenido,,casual,False,Horas de diversión y mejoras con la actualización
+r_11004,u_4027,j_037,positiva,contenido;precio,,casual,False,Sorprendentemente entretenido y económico en rebajas
+r_11067,u_9346,j_037,positiva,graficos;jugabilidad,,casual,False,Excelente calidad de juego y texturas de dinosaurios
+r_10953,u_11095,j_037,positiva,jugabilidad,,no_claro,False,El mejor juego del mundo
+r_10810,u_0608,j_037,negativa,graficos,precio;contenido;jugabilidad,coleccionista,False,Juego caro con tareas tediosas y falta de profundidad
+r_11034,u_8979,j_037,positiva,jugabilidad,,casual,False,Muy entretenido y genial aspecto visual
+r_11027,u_0499,j_037,positiva,precio,precio,casual,False,Recomendable en rebajas debido al exceso de DLCs
+r_10997,u_7542,j_037,positiva,jugabilidad;graficos,precio,casual,False,Muy divertido pero con precios de DLC excesivos
+r_10910,u_6995,j_037,negativa,,precio;contenido,casual,False,Todo el contenido importante se vende en DLCs de pago
+r_11304,u_9253,j_038,negativa,,jugabilidad,narrativo,False,"Muy aburrido, lento y nada recomendable"
+r_11367,u_11146,j_038,positiva,jugabilidad,,casual,False,Muy buen juego a pesar de no ser mi estilo
+r_11253,u_3266,j_038,positiva,historia;graficos,,narrativo,False,Una auténtica obra de arte sobre las fases del duelo
+r_11110,u_9036,j_038,positiva,graficos,,casual,False,Obra de arte musical y gráfica para relajarse
+r_11334,u_7005,j_038,positiva,jugabilidad,,narrativo,False,Un juego que transmite emociones únicas
+r_11327,u_10863,j_038,positiva,jugabilidad,,casual,False,"Juego de puzles corto, pausado y maravilloso"
+r_11297,u_1874,j_038,positiva,jugabilidad;graficos;historia;contenido,,narrativo,False,"Obra de arte visual y musical, aunque corta."
+r_11210,u_3711,j_038,negativa,graficos,historia;contenido,casual,False,"Demasiado fácil y poca historia, parece animación."
+r_11604,u_4210,j_039,negativa,graficos,historia;jugabilidad,casual,False,Mala historia pretenciosa y escasa interacción.
+r_11667,u_9737,j_039,positiva,historia,,narrativo,False,Sorprende positivamente a pesar de ser novela visual.
+r_11553,u_8766,j_039,negativa,,historia,narrativo,False,"Sobrevalorado, simple y con personajes mal planeados."
+r_11410,u_4229,j_039,positiva,,,narrativo,False,Referencia directa a Monika como mejor personaje.
+r_11634,u_9384,j_039,neutra,,,no_claro,False,Comentario sin contenido analizable.
+r_11627,u_8560,j_039,positiva,,,narrativo,False,Cita memorable del juego.
+r_11597,u_4964,j_039,neutra,graficos;historia,,casual,False,Buen juego pero muy fuerte para sensibles.
+r_11510,u_2153,j_039,positiva,,,narrativo,False,Calificación perfecta para Monika.
+r_11904,u_10039,j_040,positiva,,,casual,False,Juego muy adictivo e impresionante.
+r_11967,u_10277,j_040,positiva,multijugador,,casual,False,Muy buen juego para disfrutar con amigos.
+r_11853,u_9857,j_040,positiva,multijugador;precio,rendimiento,casual,False,"Divertido con amigos, barato, con fallos de servidor."
+r_11710,u_7919,j_040,negativa,,,no_claro,False,No merece la pena comprarlo.
+r_11934,u_11639,j_040,positiva,jugabilidad;rendimiento,,casual,False,"Entretenido, fácil y ligero."
+r_11927,u_0189,j_040,positiva,multijugador,,casual,False,Muy bueno y entretenido para jugar acompañado.
+r_11897,u_11392,j_040,positiva,multijugador,,casual,False,Excelente para jugar con amigos.
+r_11810,u_11286,j_040,positiva,rendimiento,,casual,False,Buenos servidores y bajo consumo de recursos.
