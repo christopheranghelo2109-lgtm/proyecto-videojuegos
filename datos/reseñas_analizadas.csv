@@ -149,6 +149,31 @@ r_5553,u_9726,j_019,positiva,graficos;historia;jugabilidad,,narrativo,False,Supe
 r_5410,u_0390,j_019,neutra,graficos;otro,contenido,casual,False,Gráficos espectaculares pero aburre rápido al faltarle todavía desarrollo
 r_5634,u_7706,j_019,positiva,jugabilidad,rendimiento,no_claro,False,Juegazo que vale la pena a pesar de tener bugs
 r_5627,u_3104,j_019,positiva,jugabilidad,graficos;rendimiento,casual,False,Magnífico juego de supervivencia que compensa sus fallos visuales
+r_5597,u_9522,j_019,negativa,,rendimiento,no_claro,True,El juego se cierra solo al intentar iniciarlo tras comprarlo
+r_5510,u_0455,j_019,negativa,,rendimiento;otro,no_claro,False,Critica prioridades políticas de desarrolladores en vez de arreglar fallos
+r_5904,u_3091,j_020,neutra,,,no_claro,False,Mención breve sobre Area 51
+r_5967,u_6343,j_020,negativa,,jugabilidad,no_claro,False,Queja por fallar disparos teniendo a los enemigos al lado
+r_5853,u_3036,j_020,negativa,,jugabilidad,no_claro,False,Prefiere jugar ajedrez antes que este juego
+r_5710,u_4211,j_020,positiva,jugabilidad,multijugador;rendimiento,competitivo,False,Mejorado pero con bugs online y caídas de FPS
+r_5934,u_1232,j_020,negativa,,jugabilidad;contenido,no_claro,False,Decepcionado por dificultad excesiva e injusta en juego y DLC
+r_5927,u_4628,j_020,positiva,jugabilidad;graficos,,no_claro,False,"Muy adictivo, buenos gráficos y fantástica inteligencia artificial"
+r_5897,u_2398,j_020,positiva,jugabilidad,,competitivo,False,Considera que es el mejor juego de estrategia por turnos
+r_5810,u_1675,j_020,positiva,jugabilidad;contenido,rendimiento,narrativo,False,Juegazo excelente a pesar de constantes cierres y pantallazos azules
+r_6204,u_10147,j_021,positiva,jugabilidad,contenido,casual,False,Le parece muy bueno pero pide más variedad de camiones
+r_6267,u_10250,j_021,positiva,jugabilidad,,casual,False,Afirma que es un excelente juego
+r_6153,u_6371,j_021,positiva,graficos;jugabilidad;contenido,,casual,False,"Elogia gráficos, físicas, personalización y gran experiencia de conducción"
+r_6010,u_1716,j_021,positiva,jugabilidad,contenido,casual,False,Le gusta aunque echa en falta más vehículos
+r_6234,u_11475,j_021,positiva,jugabilidad,contenido,casual,False,Le fascina el juego y pide mapas de México
+r_6227,u_6515,j_021,negativa,,rendimiento,casual,False,El juego se cierra en mitad de entregas anulando progreso
+r_6197,u_4859,j_021,negativa,,otro,coleccionista,False,Molesto porque logros de DLC impiden completar el juego base
+r_6110,u_7072,j_021,neutra,,otro,casual,False,Pregunta cómo jugar sin conexión a internet requerida
+r_6504,u_5848,j_022,positiva,jugabilidad,,competitivo,False,"Excelente estrategia profunda que requiere dominar recursos, infraestructura y ejército"
+r_6567,u_11119,j_022,positiva,jugabilidad,,casual,False,Recomendado para aficionados a los juegos de gran estrategia
+r_6453,u_2931,j_022,negativa,,otro,narrativo,False,Queja por la mala calidad de la traducción al español
+r_6310,u_4440,j_022,positiva,jugabilidad,,casual,False,Elogia su dinámica pausada en tiempo real sumamente adictiva
+r_6534,u_8730,j_022,positiva,contenido;jugabilidad,,no_claro,False,Juego muy completo de exploración y estrategia espacial
+r_6527,u_5813,j_022,positiva,jugabilidad,,casual,False,Captura la esencia adictiva de Civilization pero en tiempo real
+r_6497,u_1852,j_022,positiva,jugabilidad,,no_claro,False,Considera que es un absoluto juegazo
 r_6410,u_3016,j_022,negativa,,jugabilidad;contenido,casual,False,La nueva actualización arruinó el juego haciéndolo tedioso
 r_6804,u_1295,j_023,positiva,contenido,,no_claro,False,Sigue siendo un gran juego
 r_6867,u_9523,j_023,positiva,jugabilidad,,casual,False,Muy buen juego para pasar el tiempo

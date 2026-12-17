@@ -3760,5 +3760,271 @@
   "tipo_jugador": "no_claro",
   "urgente": false,
   "resumen": "Comentario inapropiado sobre un campo de concentración."
+ },
+ "Acabo de comprarlo y instalarlo. Intento iniciarlo y se cierra solo ayuda": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "rendimiento"
+  ],
+  "tipo_jugador": "no_claro",
+  "urgente": true,
+  "resumen": "El juego se cierra solo al intentar iniciarlo tras comprarlo"
+ },
+ "Los desarrolladores se preocupan mas en ser politicamente correctos y despedir a sus empleados en base de sus opiniones, que en arreglar los problemas del juego.": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "rendimiento",
+   "otro"
+  ],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Critica prioridades políticas de desarrolladores en vez de arreglar fallos"
+ },
+ "Full road to Area 51": {
+  "sentimiento": "neutra",
+  "aspectos": [],
+  "quejas": [],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Mención breve sobre Area 51"
+ },
+ "Enemigos al lado tuyo apoyandole el cañon en los ojos con una ametralladora pesada y fallas todos los disparos.": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "jugabilidad"
+  ],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Queja por fallar disparos teniendo a los enemigos al lado"
+ },
+ "Me gusta mas el ajedrez.": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "jugabilidad"
+  ],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Prefiere jugar ajedrez antes que este juego"
+ },
+ "Está muy bien y han pulido muchas cosas del anterior. Pero aún tiene bugs en el online (como el contador de tiempo y la finalización de turno) y caidas de fps (relentizaciones, lag y otras cosas de esas fuera del online) En cuanto lo arreglen será un 10/10 gg wp gl hax": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [
+   "multijugador",
+   "rendimiento"
+  ],
+  "tipo_jugador": "competitivo",
+  "urgente": false,
+  "resumen": "Mejorado pero con bugs online y caídas de FPS"
+ },
+ "Después de jugar bastantes horas al Xcom 2 y su DLC he encontrado ambos contenidos sumamente decepcionantes. El juego es extremadamente difícil por no decir imposible hasta en las misiones de tutorial. Cualquier enemigo te alcanza desde cualquier sitio y ademas los escenarios están hechos para que sufras determinados efectos del juego sí o sí (controles mentales,emboscadas) No le llega ni a la suela de los zapatos al 1. Además, el DLC de las facciones añade aún más dificultad si cabe con la intromisión casi sistemática de los líderes enemigos. No recomiendo a nadie su compra.": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "jugabilidad",
+   "contenido"
+  ],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Decepcionado por dificultad excesiva e injusta en juego y DLC"
+ },
+ "Muy adictivo. Buenos graficos y fantastica IA. Muy recomendable.": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad",
+   "graficos"
+  ],
+  "quejas": [],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Muy adictivo, buenos gráficos y fantástica inteligencia artificial"
+ },
+ "Para mi, el mejor juego de estrategia por turnos que hay": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "competitivo",
+  "urgente": false,
+  "resumen": "Considera que es el mejor juego de estrategia por turnos"
+ },
+ "Es uno de esos juegos que sobrevivirán en tus recuerdos como de lo mejor de la época. War of The Chosen mejora lo inmejorable y los mods rematan, adhiriendo un elemento personal al juego que debe tenerse en cuenta pues al fin y al cabo, el diseño del juego permite mods. Tiene alma, no sé describirlo muy bien... pero tiene que ver con poder armar a tu pinta tu equipo y defender tácticamente la vida de sus integrantes a muerte, porque para ti sus vidas valen! A MATAR EXTRATERRESTRES! El único defecto que le hace daño real es el siguiente: los crashes. El juego para mi ha significado pantallazos azules, caidas diversas random, etc, y constantes. He hecho todo lo que se me ha ocurrido y he buscado en internet, pero al final aprendi a tolerarlo, y aún así el juego lo sigo considerando un juegazo. Jugabilidad: 100 Una suerte de RPG Táctico o juego de Tácticas estratégicas, o será juego de Estrategia y combate táctico? difícil de etiquetar, pero fácil de apreciar: debes ser el mandamás de XCO": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad",
+   "contenido"
+  ],
+  "quejas": [
+   "rendimiento"
+  ],
+  "tipo_jugador": "narrativo",
+  "urgente": false,
+  "resumen": "Juegazo excelente a pesar de constantes cierres y pantallazos azules"
+ },
+ "muy bueno..pero pongan mas camiones perras": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [
+   "contenido"
+  ],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Le parece muy bueno pero pide más variedad de camiones"
+ },
+ "Claro , es un excelente juego": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Afirma que es un excelente juego"
+ },
+ "Como ETS2, un trabajo bien hecho, detalles muy cuidados, gráficos buenos y, aunque no son tan importantes las físicas en este tipo de conducción también son buenas. Si te gusta conducir, vas a disfrutar mucho, de los vehículos, de los paisajes, las carreteras... Ofrece multitud de ajustes en todos los aspectos del juego para adaptarlo a tú gusto. Genial!, horas, horas y más horas en ruta. ____________________________________________________________________________ Like ETS2, a job well done, very careful details, good graphics and, although the physics in this type of driving are not as important, they are also good. If you like to drive, you will enjoy a lot, vehicles, landscapes, roads ... It offers a multitude of adjustments in all aspects of the game to adapt it to your liking. Great !, hours, hours and more hours en route.": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "graficos",
+   "jugabilidad",
+   "contenido"
+  ],
+  "quejas": [],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Elogia gráficos, físicas, personalización y gran experiencia de conducción"
+ },
+ "me gusta aunque,le faltan vehiculos que espero podamos adquirir en breve": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [
+   "contenido"
+  ],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Le gusta aunque echa en falta más vehículos"
+ },
+ "THE BEST GAME I EVER SEEN AMERICAN TRUCK SIMULATOR I NEED MEXICO MAPS WOULD YOU IMPROVE THAT": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [
+   "contenido"
+  ],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Le fascina el juego y pide mapas de México"
+ },
+ "van 3 entregas de casi una hora de juego y me saca del juego y me anula la entrega... mal juego... 240 mil dolares que no me cuenta... ETS2 nunca tube este problema.. mal juego... lo desinstalo": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "rendimiento"
+  ],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "El juego se cierra en mitad de entregas anulando progreso"
+ },
+ "Los logros de los DLC hacen que no te cuente como completado el juego al hacer todos los logros del juego base (ni de los DLC gratuitos) The DLC achievements occasion you can't complete the game when get all the base game achievements (nor with free DLC)": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "otro"
+  ],
+  "tipo_jugador": "coleccionista",
+  "urgente": false,
+  "resumen": "Molesto porque logros de DLC impiden completar el juego base"
+ },
+ "como puedo jugar el juego sin internet ya que solo me deja entrar al juego si estoy conectado a internet": {
+  "sentimiento": "neutra",
+  "aspectos": [],
+  "quejas": [
+   "otro"
+  ],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Pregunta cómo jugar sin conexión a internet requerida"
+ },
+ "Excelente juego de estrategia que si desear de perfeccionar tendrás que tomar en cuenta varios aspectos como el manejo de recursos, infraestructura y claro, tu ejército.": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "competitivo",
+  "urgente": false,
+  "resumen": "Excelente estrategia profunda que requiere dominar recursos, infraestructura y ejército"
+ },
+ "está muy bien si te gustan los gran estrategia": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Recomendado para aficionados a los juegos de gran estrategia"
+ },
+ "Un asco la Traducción de españa te quitan las ganas de jugar.": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "otro"
+  ],
+  "tipo_jugador": "narrativo",
+  "urgente": false,
+  "resumen": "Queja por la mala calidad de la traducción al español"
+ },
+ "Un hermoso y gran juego. El juguete perfecto si te gustan los clasicos de este genero, el hecho que sea estrategia en tiempo real, pero pausable, me hizo acordar al imperium galactica, tiene ese dinamismo con un toque del master of orion. A mi modo de ver es totalmente recomendable pero cuidado porque son de esos que transforman tus horas en minutos y los minutos en segundos!!": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Elogia su dinámica pausada en tiempo real sumamente adictiva"
+ },
+ "Muy completo juego de exploracion y estrategia espacial": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "contenido",
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Juego muy completo de exploración y estrategia espacial"
+ },
+ "La esencia de los civilization (solo un turno mas) pero sin turnos!": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "casual",
+  "urgente": false,
+  "resumen": "Captura la esencia adictiva de Civilization pero en tiempo real"
+ },
+ "Juegazo no hay mas que decir!": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "Considera que es un absoluto juegazo"
  }
 }
