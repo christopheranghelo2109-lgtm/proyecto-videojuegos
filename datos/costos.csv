@@ -1,0 +1,5 @@
+reseñas/mes,modo,tokens entrada,tokens salida,llamadas/mes,¿entra gratis?,costo US$,costo Bs
+1.500,De a una (1 reseña por llamada),1060500,72000,1500,❌ no,0.5,3.47
+1.500,Por lotes (25 reseñas por llamada),91500,72000,60,✅ sí,0.21,1.44
+12.000,De a una (1 reseña por llamada),8484000,576000,12000,❌ no,3.99,27.74
+12.000,Por lotes (25 reseñas por llamada),732000,576000,480,✅ sí,1.66,11.55
