@@ -1,1 +1,70 @@
-{}
+{
+ "None|Quiero un juego competitivo online para jugar ranked con mis amigos en PC, máximo 60 dólares": [
+  {
+   "juego_id": "j_036",
+   "titulo": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+   "razon": "Ideal para jugar con amigos en PC, es un Battle Royale gratis (0 bs). Tiene 62.5% de reseñas positivas y elogian su gran jugabilidad."
+  },
+  {
+   "juego_id": "j_029",
+   "titulo": "Dead by Daylight",
+   "razon": "Excelente opción multijugador online. Cuesta 7.99 USD (aprox. 56 bs), cuenta con 75% de reseñas positivas y elogian mucho su jugabilidad."
+  },
+  {
+   "juego_id": "j_040",
+   "titulo": "Among Us",
+   "razon": "Un juego multijugador online muy divertido para amigos. Cuesta solo 4.99 USD (aprox. 35 bs), con 87.5% de reseñas positivas y elogian su precio."
+  }
+ ],
+ "u_489615|Soy madre y necesito un juego apropiado para mi hijo de 8 años, en PC": [
+  {
+   "juego_id": "j_001",
+   "titulo": "Portal 2",
+   "razon": "Ideal para resolver puzles cooperativos con 87.5% de reseñas positivas elogiando su jugabilidad. Cuesta unos 70 Bs; toma en cuenta que no tiene clasificación por edades formal."
+  },
+  {
+   "juego_id": "j_040",
+   "titulo": "Among Us",
+   "razon": "Un juego casual muy divertido en equipo espacial, con 87.5% de aprobación destacando su multijugador y precio (~35 Bs). Recuerda que figura sin clasificación de edad oficial."
+  },
+  {
+   "juego_id": "j_037",
+   "titulo": "Jurassic World Evolution",
+   "razon": "Permite construir un parque de dinosaurios, con 75% de reseñas positivas elogiando gráficos y jugabilidad por unos 63 Bs. No cuenta con clasificación oficial por edades."
+  }
+ ],
+ "u_489615|Tengo poco dinero y quiero muchas horas de diversión en PC, máximo 100 Bs": [
+  {
+   "juego_id": "j_011",
+   "titulo": "Don't Starve",
+   "razon": "Cuesta unos 70 Bs, perfecto para tu presupuesto. Tiene 100% de reseñas positivas y elogian su gran contenido y jugabilidad."
+  },
+  {
+   "juego_id": "j_040",
+   "titulo": "Among Us",
+   "razon": "Es muy barato, cuesta unos 35 Bs. Cuenta con 87.5% de reseñas positivas y destacan su excelente multijugador y precio."
+  },
+  {
+   "juego_id": "j_006",
+   "titulo": "Terraria",
+   "razon": "Cuesta unos 70 Bs y ofrece muchísimas horas. Tiene 62.5% de positivas y elogian su gran contenido y jugabilidad."
+  }
+ ],
+ "u_489615|Me gustan las buenas historias, juego en PC": [
+  {
+   "juego_id": "j_033",
+   "titulo": "Divinity: Original Sin 2",
+   "razon": "Tiene 87.5% de reseñas positivas y elogian su historia. Cuesta 44.99 USD (aproximadamente 313 bolivianos)."
+  },
+  {
+   "juego_id": "j_015",
+   "titulo": "Papers, Please",
+   "razon": "El 87.5% de las reseñas son positivas destacando su historia. Cuesta 9.99 USD (unos 70 bolivianos)."
+  },
+  {
+   "juego_id": "j_007",
+   "titulo": "To the Moon",
+   "razon": "El 75.0% de las reseñas son positivas y elogian su historia. Su precio es 9.99 USD (70 bolivianos aprox)."
+  }
+ ]
+}

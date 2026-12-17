@@ -4026,5 +4026,25 @@
   "tipo_jugador": "no_claro",
   "urgente": false,
   "resumen": "Considera que es un absoluto juegazo"
+ },
+ "Este personaje está roto, gano todas las partidas 🔥": {
+  "sentimiento": "positiva",
+  "aspectos": [
+   "jugabilidad"
+  ],
+  "quejas": [],
+  "tipo_jugador": "competitivo",
+  "urgente": false,
+  "resumen": "El personaje está muy poderoso y gana todas las partidas"
+ },
+ "Genial, otro parche que rompe todo": {
+  "sentimiento": "negativa",
+  "aspectos": [],
+  "quejas": [
+   "rendimiento"
+  ],
+  "tipo_jugador": "no_claro",
+  "urgente": false,
+  "resumen": "El nuevo parche ha causado problemas de rendimiento en el juego"
  }
 }
