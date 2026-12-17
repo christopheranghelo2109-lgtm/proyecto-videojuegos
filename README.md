@@ -1,53 +1,44 @@
-# Proyecto final: Tienda IA de Videojuegos
+# Tienda IA de Videojuegos
 
-Proyecto académico de Ciencia de Datos II (UPB, Bolivia). Simula una tienda de videojuegos que analiza reseñas, construye perfiles y recomienda títulos del catálogo. Las recomendaciones son demostrativas y no reemplazan una decisión de compra.
+Proyecto académico de Ciencia de Datos II, UPB. La app compara sentimientos y recomienda títulos del catálogo.
 
-## Funciones
+## Ejecutar en Windows
 
-- **Asesor:** recibe lo que busca una persona y un `usuario_id` opcional. Muestra hasta tres juegos devueltos por el recomendador, junto con la razón y la ficha del juego.
-- **Laboratorio:** compara el sentimiento asignado a una reseña por TF-IDF, MLP, transformer y LLM. Los desacuerdos quedan visibles.
-- **Panel de gerencia:** muestra total de reseñas, porcentaje negativas, urgentes, juegos con más negatividad y quejas frecuentes desde `datos/reseñas_analizadas.csv`.
+1. Instala Python 3.12 de 64 bits y extrae el proyecto.
+2. Ejecuta `instalar_windows.bat` con conexión a Internet.
+3. Ejecuta `iniciar_windows.bat`. Introduce tu clave de Gemini cuando se solicite, o pulsa Enter para usar el modo local.
+4. Abre la dirección local mostrada en la terminal y mantenla abierta durante la sesión.
+
+Los detalles y comandos de PowerShell están en `LEEME_EJECUTAR.md`. La primera consulta del Laboratorio puede descargar un transformer grande. No guardes claves en el repositorio. Sin clave algunas funciones de Gemini estarán disponibles solo como estado informativo o selección local.
 
 ## Estructura
 
-```text
-app.py                         # Interfaz Gradio (Persona C)
-datos/
-  CONTRATO_DATOS.md            # Contrato compartido
-  trampas.csv                  # Reseñas con jerga e ironía para evaluación
-  casos_prueba.csv             # Casos de QA del asesor
-src/                            # Módulos integrados de A y B
-modelos/                       # Modelos entrenados por B
-```
+| Ruta | Contenido |
+|---|---|
+| `app.py` | Interfaz con Asesor, Laboratorio y Panel |
+| `src/` | Analista, perfiles, asesor, modelos y validaciones |
+| `datos/` | Catálogo, reseñas, métricas y casos |
+| `modelos/` | Modelos clásicos y resultados registrados |
+| `notebooks/` y `cuadernos/` | Exploración, modelos, análisis y ROI |
+| `tests/` | Pruebas locales y scripts de auditoría |
+| `respaldo/` | Resultados de QA y registro de correcciones |
+| `informe.md` | Informe final con fuentes y limitaciones |
+| `presentacion.pptx` | Doce diapositivas para exponer |
 
-## Instalación local
+## Comprobación previa a la presentación
 
-En PowerShell, desde la raíz del repositorio:
+Prueba «algo gratis en PC», «juego para mi hijo de 8 años» y «algo en Switch». El asesor puede pedir aclaración si no verifica una condición. Prueba tres textos de `datos/trampas.csv` en Laboratorio y pulsa Actualizar indicadores en Panel. La clasificación por edad 0 significa sin clasificación.
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
+Los cinco casos originales y las consultas complementarias están documentados en `respaldo/qa_resultados.csv`. Para repetir la prueba local ejecuta `python tests/qa_casos_entrega.py` desde la raíz con el entorno virtual activo. No usa Gemini ni rellena su caché. Verifica en vivo la conexión antes de presentar.
 
-La aplicación muestra una URL local y, al ejecutarse con `share=True`, una URL temporal de Gradio. No subas `.venv`, cachés, archivos crudos ni claves al repositorio.
+## Google Colab
 
-## Ejecución en Google Colab
+Sube y extrae el proyecto, entra en su carpeta e instala con `!pip install -r requirements_pc.txt`. Configura `GEMINI_API_KEY` en Secretos de Colab y léelo con `userdata.get("GEMINI_API_KEY")` para asignarlo a `os.environ`. Ejecuta `import app; app.demo.launch(share=True)` para obtener un enlace temporal. No publiques la clave.
 
-1. Sube o clona el repositorio en el entorno de Colab.
-2. Instala dependencias con `!pip install -r requirements.txt`.
-3. Ejecuta `!python app.py` o importa las funciones desde una celda.
-4. Configura los secretos antes de usar proveedores externos.
+## Uso de IA y responsabilidad
 
-## Secretos y modelos
+Gemini se usa en el producto. A declaró haber utilizado Claude para planificación, código y revisión. ChatGPT apoyó la preparación de QA, informe y diapositivas de esta entrega. Las declaraciones individuales de B y C deben completarse con la información real de cada integrante antes de entregar. El equipo revisa los resultados y asume la responsabilidad final.
 
-Gemini y Claude se usan mediante los módulos de `src/` integrados por Persona A. Las claves van únicamente en variables de entorno o Colab Secrets, por ejemplo `GOOGLE_API_KEY` y `ANTHROPIC_API_KEY`; nunca se escriben en código, notebooks, CSV, README ni GitHub.
+## Límites
 
-Persona B aporta TF-IDF, MLP y transformer mediante `src/clasicos.py`. Persona A aporta `analizar`, perfiles y `recomendar`. Mientras esos módulos o las respuestas de caché no estén integrados, la app informa que el servicio no está disponible y no inventa resultados.
-
-## Limitaciones conocidas
-
-- La calidad del asesor depende de que el catálogo y las reseñas integrados estén completos.
-- La jerga gamer, la ironía y el sarcasmo se evalúan con `datos/trampas.csv`; no se debe concluir superioridad de un modelo sin medirla.
-- El Panel de gerencia requiere `datos/reseñas_analizadas.csv`; si no existe, muestra un aviso en lugar de fallar.
+La muestra de 320 incluye ejemplos de entrenamiento. El test común tiene 77 IDs y un texto repetido en entrenamiento. El set de oro aún carece de consenso humano. Las métricas de trampas proceden de diez casos. Los precios, el ROI y las cuotas de API son escenarios de referencia. Consulta `informe.md` y `respaldo/auditoria_qa.md` para el alcance completo.
