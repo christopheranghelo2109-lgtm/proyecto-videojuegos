@@ -14,8 +14,8 @@ En la muestra de 320 reseñas, TF-IDF obtuvo 91,25 %, MLP 95,00 % y transformer 
 
 ## Retorno de inversión
 
-Con los supuestos de ejemplo de 60 segundos de revisión humana por reseña y Bs 20 por hora, procesar 1 500 reseñas por lotes de 25 ahorraría 25 horas al mes y Bs 497,48 netos después del costo estimado del LLM. Para 12 000 reseñas, serían 200 horas y Bs 3 979,81 netos. Estas cifras son una simulación; deben sustituirse los supuestos y añadirse los días de recuperación cuando se conozca la inversión inicial.
+Con los supuestos editables de 60 segundos por reseña y Bs 20 por hora, procesar por lotes ahorraría Bs 497,48 netos al mes para 1 500 reseñas y Bs 3 979,81 para 12 000. La inversión inicial de ejemplo es Bs 720 (3 personas × 12 horas × Bs 20/h, herramientas a Bs 0); se recuperaría en aproximadamente 43,4 días (unos 44) o 5,4 días (unos 5), respectivamente. El ROI del primer año para 1 500 reseñas sería 729 %. Una empresa real también añadiría el costo de mantener la aplicación en un servidor.
 
 ## Set de oro
 
-El set de oro contiene 30 reseñas separadas para revisión humana. Las columnas `etiqueta_A`, `etiqueta_B`, `etiqueta_C` y `etiqueta_final` siguen vacías en la copia local. La comparación contra el consenso del equipo queda pendiente hasta completar y reunir las tres etiquetas independientes.
+El set de oro contiene 30 reseñas separadas para revisión humana. `etiqueta_B` está completa; `etiqueta_A` y `etiqueta_C` siguen vacías en la copia local. `etiqueta_final` se calculará por mayoría cuando estén las tres etiquetas independientes.

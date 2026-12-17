@@ -10,4 +10,4 @@ En la muestra de ocho reseñas por juego, TF-IDF alcanzó 91,25 %, MLP 95,00 % y
 
 ## Retorno de inversión
 
-Con 60 segundos de trabajo humano por reseña y Bs 20 por hora como supuestos de ejemplo, el análisis por lotes ahorraría aproximadamente Bs 497 al mes con 1 500 reseñas y Bs 3 980 con 12 000. El cálculo final requiere validar esos supuestos y la inversión inicial para expresar el plazo de recuperación en días.
+Con 60 segundos de trabajo humano por reseña y Bs 20 por hora como supuestos de ejemplo, el análisis por lotes ahorraría Bs 497,48 al mes con 1 500 reseñas y Bs 3 979,81 con 12 000. Suponiendo una inversión inicial de Bs 720 (3 personas × 12 horas × Bs 20/h y herramientas a Bs 0), se recuperaría en unos 44 y 5 días, respectivamente; el ROI del primer año en el primer escenario sería 729 %. Son supuestos de ejemplo: una empresa real también sumaría el costo de mantener la aplicación en un servidor.
