@@ -17,15 +17,18 @@ import json
 import os
 import time
 
-from google import genai
-from google.genai import types
+try:
+    from google import genai
+    from google.genai import types
+except ImportError:
+    genai = types = None
 
 # ---------------------------------------------------------------- configuración
 RUTA_DATOS = os.environ.get('RUTA_DATOS', 'datos')
 RUTA_CACHE = os.path.join(RUTA_DATOS, 'cache_llm.json')
 
 # Modelos en orden de preferencia. Cada uno tiene su propia cuota diaria gratuita.
-MODELOS = ['gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-3.5-flash-lite']
+MODELOS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 
 CATEGORIAS = ['jugabilidad', 'graficos', 'historia', 'rendimiento', 'precio', 'multijugador', 'contenido', 'otro']
 TIPOS = ['casual', 'competitivo', 'narrativo', 'coleccionista', 'no_claro']
@@ -86,13 +89,13 @@ except Exception:
 
 CONFIG = types.GenerateContentConfig(
     system_instruction=REGLAS, temperature=0.1, max_output_tokens=1000,
-    response_mime_type='application/json', response_schema=ESQUEMA, thinking_config=PENSAMIENTO)
+    response_mime_type='application/json', response_schema=ESQUEMA, thinking_config=PENSAMIENTO) if types else None
 
 CONFIG_LOTE = types.GenerateContentConfig(
     system_instruction=REGLAS + "\nRecibirás VARIAS reseñas numeradas. Devuelve un resultado por cada una, "
                                 "con su mismo id. Analiza cada reseña por separado.",
     temperature=0.1, max_output_tokens=8000,
-    response_mime_type='application/json', response_schema=ESQUEMA_LOTE, thinking_config=PENSAMIENTO)
+    response_mime_type='application/json', response_schema=ESQUEMA_LOTE, thinking_config=PENSAMIENTO) if types else None
 
 # ---------------------------------------------------------------- cliente, caché y registro
 _cliente = None
@@ -102,12 +105,14 @@ registro_tokens = []                                    # tokens de cada llamada
 def cliente():
     """Crea el cliente de Gemini una sola vez, leyendo la clave de la variable de entorno."""
     global _cliente
+    if genai is None:
+        raise RuntimeError("Instala google-genai para usar Gemini.")
     if _cliente is None:
         clave = os.environ.get('GEMINI_API_KEY')
         if not clave:
             raise RuntimeError("Falta la variable GEMINI_API_KEY. En Colab: "
                                "os.environ['GEMINI_API_KEY'] = userdata.get('GEMINI_API_KEY')")
-        _cliente = genai.Client(api_key=clave)
+        _cliente = genai.Client(api_key=clave, http_options=types.HttpOptions(timeout=12000))
     return _cliente
 
 
@@ -129,6 +134,8 @@ def guardar_cache():
 
 def registrar(modelo, respuesta, tipo, reseñas=None):
     u = respuesta.usage_metadata
+    if u is None:
+        return
     registro_tokens.append({'modelo': modelo, 'tipo': tipo, 'reseñas': reseñas,
                             'entrada': u.prompt_token_count or 0,
                             'salida': u.candidates_token_count or 0,
@@ -152,6 +159,10 @@ def validar(d):
 def saltar_modelo(modelo, e, en_vivo=False):
     """True si no vale la pena reintentar con este modelo."""
     s = str(e)
+    if isinstance(e, (RuntimeError, OSError)) or any(
+        codigo in s for codigo in ('10013', 'PERMISSION_DENIED', 'UNAUTHENTICATED', 'API_KEY_INVALID')
+    ):
+        return True
     if 'PerDay' in s:
         print(f'⛔ {modelo}: sin cuota hoy, pruebo el siguiente')
         return True
@@ -186,7 +197,8 @@ def analizar(texto: str) -> dict:
                 ultimo_error = e
                 if saltar_modelo(modelo, e, en_vivo=True):
                     break
-                time.sleep(15 * (intento + 1))
+                if intento < 2:
+                    time.sleep(min(2 * (intento + 1), 4))
     raise RuntimeError(f'No se pudo analizar la reseña: {ultimo_error}')
 
 
@@ -235,3 +247,4 @@ def construir_tabla(reseñas):
                       'quejas': ';'.join(d['quejas']), 'tipo_jugador': d['tipo_jugador'],
                       'urgente': d['urgente'], 'resumen': d['resumen']})
     return pd.DataFrame(filas)
+

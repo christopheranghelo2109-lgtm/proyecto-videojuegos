@@ -83,17 +83,21 @@ def predecir_clasicos(texto: str) -> dict:
         X = _vectorizador.transform([texto])
         tfidf = str(_logreg.predict(X)[0])
         mlp = str(_mlp.predict(X)[0])
-        resultado_transformer = _cargar_transformer()(texto, truncation=True)[0]
-        etiqueta = resultado_transformer.get("label", "")
         try:
+            resultado_transformer = _cargar_transformer()(texto, truncation=True)[0]
+            etiqueta = resultado_transformer.get("label", "")
             estrellas = int(str(etiqueta).split()[0])
-        except (ValueError, IndexError) as exc:
-            raise RuntimeError(f"El transformer devolvió una etiqueta inesperada: {etiqueta!r}") from exc
+            if not 1 <= estrellas <= 5:
+                raise ValueError("Número de estrellas inválido")
+            transformer = _estrella_a_sentimiento(estrellas)
+        except (RuntimeError, ValueError, IndexError, OSError):
+            transformer = "no disponible"
         salida = {
             "tfidf": tfidf,
             "mlp": mlp,
-            "transformer": _estrella_a_sentimiento(estrellas),
+            "transformer": transformer,
         }
-    if set(salida) != {"tfidf", "mlp", "transformer"} or not set(salida.values()) <= _ETIQUETAS:
+    if not set(salida.values()) <= (_ETIQUETAS | {"no disponible"}):
         raise RuntimeError(f"Predicción inválida: {salida}")
     return salida
+

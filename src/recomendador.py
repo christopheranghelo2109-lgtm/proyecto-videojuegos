@@ -16,10 +16,8 @@ import os
 import re
 import time
 
-from google.genai import types
-
 from src import perfiles
-from src.analista import MODELOS, PENSAMIENTO, RUTA_DATOS, cliente, registrar, saltar_modelo
+from src.analista import MODELOS, PENSAMIENTO, RUTA_DATOS, cliente, registrar, saltar_modelo, types
 
 RUTA_CACHE_REC = os.path.join(RUTA_DATOS, 'cache_recomendaciones.json')
 
@@ -110,9 +108,32 @@ def candidatos(pedido, usuario_id=None, maximo=15):
                        'n_reseñas': int(pj['n_reseñas']), 'elogios': pj['elogios'], 'quejas': pj['quejas']})
     perfil = perfiles.perfil_usuario(usuario_id) if usuario_id else None
     favoritos = set(perfil['generos_favoritos']) if perfil else set()
-    fichas.sort(key=lambda x: (bool(set(str(x['genero']).split(';')) & favoritos), x['pct_positivas'] or 0),
+    pedido_normalizado = str(pedido).lower()
+    def coincide_genero(ficha):
+        return any(g.lower() in pedido_normalizado for g in str(ficha['genero']).split(';') if g)
+    fichas.sort(key=lambda x: (coincide_genero(x), bool(set(str(x['genero']).split(';')) & favoritos), x['pct_positivas'] or 0),
                 reverse=True)
     return fichas[:maximo], f, perfil
+
+
+def recomendar_local(candidatos, pedido):
+    """Ordena fichas existentes cuando Gemini no está disponible."""
+    palabras = set(re.findall(r'\w+', str(pedido).lower()))
+    generos = {'rpg': 'rol', 'shooter': 'disparos', 'puzzle': 'puzles', 'horror': 'terror'}
+    palabras.update(valor for clave, valor in generos.items() if clave in palabras)
+    resultados = []
+    for ficha in candidatos:
+        contenido = set(re.findall(r'\w+', str(ficha['genero']).lower()))
+        coincidencias = palabras & contenido
+        if not coincidencias:
+            continue
+        porcentaje = ficha['pct_positivas']
+        razon = f"Coincide con {', '.join(sorted(coincidencias))}."
+        if porcentaje is not None:
+            razon += f" Reseñas positivas: {porcentaje:.1f}%."
+        resultados.append({'juego_id': ficha['juego_id'], 'titulo': ficha['titulo'],
+                           'razon': 'Selección local. ' + razon})
+    return resultados[:3]
 
 
 def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict]:
@@ -123,6 +144,10 @@ def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict]:
     cands, filtros, perfil = candidatos(pedido, usuario_id)
     if not cands:
         return []                                       # nada cumple los filtros: no llamamos al modelo
+    try:
+        cliente()
+    except RuntimeError:
+        return recomendar_local(cands, pedido)
     ids = [c['juego_id'] for c in cands]
     esquema = {"type": "OBJECT", "properties": {"recomendaciones": {"type": "ARRAY", "items": {
                    "type": "OBJECT",
@@ -155,5 +180,7 @@ def recomendar(pedido: str, usuario_id: str | None = None) -> list[dict]:
             except Exception as e:
                 if saltar_modelo(modelo, e, en_vivo=True):
                     break
-                time.sleep(15 * (intento + 1))
-    raise RuntimeError('No se pudo generar la recomendación.')
+                if intento < 2:
+                    time.sleep(min(2 * (intento + 1), 4))
+    return recomendar_local(cands, pedido)
+
