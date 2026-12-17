@@ -11,7 +11,10 @@ import os
 import sys
 
 # Importa Gradio para construir la interfaz web de la demostración.
-import gradio as gr
+try:
+    import gradio as gr
+except ImportError:
+    gr = None
 
 # Define la ruta de la raíz del repositorio a partir de este archivo.
 RAIZ = Path(__file__).resolve().parent
@@ -43,7 +46,7 @@ def analizar(texto: str) -> dict[str, Any]:
         print("analizar falló:", error)
         # Devuelve una respuesta explícitamente marcada como temporal y válida para el contrato.
         return {
-            "sentimiento": "neutra",
+            "sentimiento": "no disponible",
             "aspectos": [],
             "quejas": [],
             "tipo_jugador": "no disponible",
@@ -180,28 +183,35 @@ def cargar_panel() -> tuple[str, list[list[str]], list[list[str]]]:
 
 
 # Construye la interfaz en pestañas para la demostración presencial.
-with gr.Blocks(title="Tienda IA de Videojuegos") as demo:
-    # Muestra un título y el alcance demostrativo de la aplicación.
-    gr.Markdown("# Tienda IA de Videojuegos\nDemostración académica: recomendaciones y análisis de reseñas.")
-    with gr.Tab("Asesor"):
-        pedido = gr.Textbox(label="¿Qué buscas?", placeholder="Ej.: Quiero un RPG cooperativo para PC por menos de 40 dólares.")
-        usuario = gr.Textbox(label="Usuario ID (opcional)", placeholder="Opcional, por ejemplo u_6099")
-        boton_asesor = gr.Button("Buscar recomendaciones")
-        resultado_asesor = gr.Markdown("Escribe una necesidad y pulsa el botón.")
-        boton_asesor.click(ejecutar_asesor, inputs=[pedido, usuario], outputs=resultado_asesor)
-    with gr.Tab("Laboratorio"):
-        reseña = gr.Textbox(label="Reseña para evaluar", lines=4, placeholder="Ej.: Genial, otro parche que rompe todo.")
-        boton_laboratorio = gr.Button("Comparar modelos")
-        tabla_modelos = gr.Dataframe(headers=["Modelo", "Sentimiento"], datatype=["str", "str"], interactive=False)
-        boton_laboratorio.click(ejecutar_laboratorio, inputs=reseña, outputs=tabla_modelos)
-    with gr.Tab("Panel de gerencia"):
-        boton_panel = gr.Button("Actualizar indicadores")
-        resumen_panel = gr.Markdown("Pulsa actualizar para cargar datos integrados.")
-        tabla_juegos = gr.Dataframe(headers=["Juego", "% negativas"], datatype=["str", "str"], interactive=False)
-        tabla_urgentes = gr.Dataframe(headers=["Reseña", "Juego", "Resumen"], datatype=["str", "str", "str"], interactive=False)
-        boton_panel.click(cargar_panel, outputs=[resumen_panel, tabla_juegos, tabla_urgentes])
+demo = None
+if gr is not None:
+    with gr.Blocks(title="Tienda IA de Videojuegos") as demo:
+        # Muestra un título y el alcance demostrativo de la aplicación.
+        gr.Markdown("# Tienda IA de Videojuegos\nDemostración académica: recomendaciones y análisis de reseñas.")
+        with gr.Tab("Asesor"):
+            pedido = gr.Textbox(label="¿Qué buscas?", placeholder="Ej.: Quiero un RPG cooperativo para PC por menos de 40 dólares.")
+            usuario = gr.Textbox(label="Usuario ID (opcional)", placeholder="Opcional, por ejemplo u_6099")
+            boton_asesor = gr.Button("Buscar recomendaciones")
+            resultado_asesor = gr.Markdown("Escribe una necesidad y pulsa el botón.")
+            boton_asesor.click(ejecutar_asesor, inputs=[pedido, usuario], outputs=resultado_asesor)
+        with gr.Tab("Laboratorio"):
+            reseña = gr.Textbox(label="Reseña para evaluar", lines=4, placeholder="Ej.: Genial, otro parche que rompe todo.")
+            boton_laboratorio = gr.Button("Comparar modelos")
+            tabla_modelos = gr.Dataframe(headers=["Modelo", "Sentimiento"], datatype=["str", "str"], interactive=False)
+            boton_laboratorio.click(ejecutar_laboratorio, inputs=reseña, outputs=tabla_modelos)
+        with gr.Tab("Panel de gerencia"):
+            boton_panel = gr.Button("Actualizar indicadores")
+            resumen_panel = gr.Markdown("Pulsa actualizar para cargar datos integrados.")
+            tabla_juegos = gr.Dataframe(headers=["Juego", "% negativas"], datatype=["str", "str"], interactive=False)
+            tabla_urgentes = gr.Dataframe(headers=["Reseña", "Juego", "Resumen"], datatype=["str", "str", "str"], interactive=False)
+            boton_panel.click(cargar_panel, outputs=[resumen_panel, tabla_juegos, tabla_urgentes])
 
 
-# Inicia la demo con enlace compartible cuando se ejecuta directamente.
+    # Inicia la demo con enlace compartible cuando se ejecuta directamente.
 if __name__ == "__main__":
-    demo.launch(share=True)
+    if demo is not None:
+        demo.launch(share=False, server_name="127.0.0.1")
+    else:
+        from src.interfaz_local import iniciar
+        iniciar(ejecutar_asesor, ejecutar_laboratorio, cargar_panel)
+
