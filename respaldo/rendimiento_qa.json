@@ -1,0 +1,11 @@
+{
+  "filtrado_filas": 5000,
+  "repeticiones": 100,
+  "filtrado_s": 10.016897000001336,
+  "entrada_larga": "rechazado antes de procesar",
+  "entrada_larga_s": 7.999999797903001e-05,
+  "solicitudes_simuladas": 20,
+  "llamadas_simuladas": 1,
+  "resultados_consistentes": true,
+  "pico_python_MiB": 0.33703136444091797
+}
